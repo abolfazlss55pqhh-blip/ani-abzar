@@ -1,0 +1,309 @@
+:root {
+    --bg-color: #080808;
+    --text-color: #ffffff;
+    --card-bg: rgba(255, 255, 255, 0.03);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --accent: #a855f7;
+    --accent-glow: rgba(168, 85, 247, 0.4);
+    --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', sans-serif; -webkit-tap-highlight-color: transparent; }
+
+html, body { transition: background-color 0.3s ease, color 0.3s ease; scroll-behavior: smooth; }
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    background-image: radial-gradient(circle at 15% 50%, rgba(168, 85, 247, 0.05), transparent 25%), radial-gradient(circle at 85% 30%, rgba(59, 130, 246, 0.05), transparent 25%);
+}
+
+/* نورهای پس‌زمینه (بدون انیمیشن برای روانی) */
+body::before {
+    content: ''; position: fixed; border-radius: 50%; filter: blur(100px); z-index: -1; opacity: 0.15;
+    width: 350px; height: 350px; background: var(--accent); top: -100px; right: -100px;
+}
+.page-tool-bg {
+    content: ''; position: fixed; border-radius: 50%; filter: blur(100px); z-index: -1; opacity: 0;
+    width: 350px; height: 350px; background: var(--accent); bottom: -100px; left: -100px;
+    transition: opacity 0.5s ease;
+}
+body.tool-open .page-tool-bg { opacity: 0.15; }
+
+/* کارت‌های شیشه‌ای بهینه */
+.glass {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+}
+
+header {
+    position: sticky; top: 0; z-index: 100; padding: 15px 20px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(10, 10, 10, 0.8); /* شفافیت کمتر برای جلوگیری از رندر مجدد */
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.logo { cursor: pointer; }
+.logo-img { height: 60px; width: auto; transition: transform 0.3s ease; }
+.logo:hover { transform: scale(1.05); }
+
+.header-actions { display: flex; gap: 12px; }
+.icon-btn {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    color: var(--text-color); cursor: pointer; width: 40px; height: 40px;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    transition: var(--transition-smooth); font-size: 0.85rem; font-weight: 700; padding: 0;
+}
+.icon-btn:hover { border-color: var(--accent); background: rgba(255,255,255,0.1); }
+
+/* صفحات */
+.page { display: none; padding-bottom: 40px; opacity: 0; }
+.page.active { display: block; animation: slideUp 0.4s ease forwards; }
+@keyframes slideUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+.hero { padding: 40px 20px 20px; text-align: center; }
+.hero h1 { font-size: 1.6rem; margin-bottom: 10px; background: linear-gradient(to right, #fff, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero p { font-size: 0.9rem; color: #aaa; margin-bottom: 25px; }
+
+/* جستجو */
+.search-container { max-width: 600px; margin: 0 auto 25px; position: relative; }
+.search-container input {
+    width: 100%; padding: 15px 25px; background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; color: #fff;
+    font-family: inherit; font-size: 0.95rem; outline: none; transition: border-color 0.3s, box-shadow 0.3s; text-align: center;
+}
+.search-container input:focus { border-color: var(--accent); box-shadow: 0 0 15px var(--accent-glow); }
+.search-icon { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); color: #888; pointer-events: none; }
+html[dir="ltr"] .search-icon { right: auto; left: 20px; }
+
+/* دسته‌بندی‌ها */
+.categories-container { display: flex; gap: 10px; overflow-x: auto; padding: 0 20px 20px; max-width: 600px; margin: 0 auto; scrollbar-width: none; }
+.categories-container::-webkit-scrollbar { display: none; }
+.category-btn { 
+    background: rgba(255,255,255,0.03); border: 1px solid var(--card-border); 
+    color: #aaa; padding: 10px 20px; border-radius: 25px; cursor: pointer; 
+    font-size: 0.85rem; font-weight: 700; white-space: nowrap; transition: 0.3s; 
+}
+.category-btn.active { background: var(--accent); color: #fff; border-color: transparent; }
+
+/* گرید ابزارها */
+.tools-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; padding: 0 20px; max-width: 600px; margin: 0 auto; }
+.tools-grid.favorites-grid { grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.tools-grid.favorites-grid .tool-card { padding: 12px 5px; gap: 8px; }
+.tools-grid.favorites-grid .tool-icon-container { width: 34px; height: 34px; }
+.tools-grid.favorites-grid .tool-icon-container svg { width: 18px; height: 18px; }
+.tools-grid.favorites-grid .tool-title-fa { font-size: 0.75rem; }
+.tools-grid.favorites-grid .tool-num { top: 8px; right: 8px; font-size: 0.65rem; }
+
+.section-title { max-width: 600px; margin: 25px auto 15px; padding: 0 20px; font-size: 1.1rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+.section-title svg { color: var(--accent); }
+
+/* کارت‌های ابزار (بهینه شده بدون بلور) */
+.tool-card {
+    padding: 18px 8px; text-align: center; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 12px; aspect-ratio: 1 / 1; position: relative;
+    border-radius: 16px; border: 1px solid var(--card-border);
+    background: rgba(255, 255, 255, 0.02);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.tool-card:hover { 
+    transform: translateY(-4px); 
+    box-shadow: 0 8px 20px -8px var(--accent-glow); 
+    border-color: var(--accent); 
+}
+.tool-card:active { transform: scale(0.95); }
+.tool-card[hidden] { display: none !important; }
+
+.tool-icon-container { 
+    width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; 
+    border-radius: 14px; background: rgba(255,255,255,0.05); transition: transform 0.2s ease;
+}
+.tool-card:hover .tool-icon-container { transform: scale(1.1); }
+.tool-title-fa { font-size: 0.85rem; font-weight: 700; line-height: 1.3; }
+.tool-num { position: absolute; top: 12px; right: 12px; font-size: 0.75rem; color: var(--accent); font-weight: 700; opacity: 0.7; }
+html[dir="ltr"] .tool-num { right: auto; left: 12px; }
+
+/* هدر ابزار */
+.tool-header { display: flex; align-items: center; justify-content: space-between; padding: 25px 20px; max-width: 600px; margin: 0 auto; }
+.tool-header-right { display: flex; align-items: center; gap: 15px; }
+.back-btn { 
+    background: var(--card-bg); border: 1px solid var(--card-border); color: var(--text-color); 
+    width: 42px; height: 42px; border-radius: 14px; display: flex; align-items: center; justify-content: center; 
+    cursor: pointer; transition: 0.3s; 
+}
+.back-btn:hover { background: var(--accent); color: #fff; }
+.tool-header h2 { font-size: 1.3rem; }
+
+.fav-btn { 
+    background: transparent; border: 1px solid var(--card-border); color: #aaa; 
+    width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; 
+    cursor: pointer; transition: 0.3s; 
+}
+.fav-btn.active { background: rgba(255, 215, 0, 0.1); border-color: #ffd700; color: #ffd700; }
+
+/* محتوای ابزار */
+.tool-content-wrapper { max-width: 600px; margin: 0 auto; padding: 0 20px; }
+.tool-content { padding: 25px; margin-bottom: 25px; border-radius: 24px; background: var(--card-bg); border: 1px solid var(--card-border); }
+
+/* فرم‌ها */
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; margin-bottom: 10px; font-size: 0.9rem; color: #ddd; text-align: right; }
+html[dir="ltr"] .form-group label { text-align: left; }
+.date-selectors { display: grid; grid-template-columns: 1fr 1.5fr 1fr; gap: 10px; }
+.custom-select, .form-control {
+    width: 100%; padding: 14px 15px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px; color: #fff; font-family: inherit; font-size: 0.95rem; outline: none; transition: border-color 0.3s; text-align: center;
+    appearance: none; -webkit-appearance: none;
+    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23ffffff%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+    background-repeat: no-repeat; background-position: left 15px center; background-size: 12px; padding-left: 35px;
+}
+textarea.form-control { text-align: right; background-image: none; padding-left: 15px; min-height: 120px; line-height: 1.7; }
+input.form-control { text-align: right; background-image: none; padding-left: 15px; }
+html[dir="ltr"] textarea.form-control, html[dir="ltr"] input.form-control { text-align: left; }
+html[dir="ltr"] .custom-select { background-position: right 15px center; padding-left: 15px; padding-right: 35px; }
+.custom-select:focus, .form-control:focus { border-color: var(--accent); }
+.custom-select option { background: #1a1a1a; color: #fff; }
+
+/* دکمه‌ها */
+.action-btn { 
+    width: 100%; padding: 16px; background: var(--accent); border: none; border-radius: 14px; 
+    color: #fff; font-size: 1rem; font-weight: 700; cursor: pointer; transition: transform 0.2s ease, opacity 0.2s ease; 
+    margin-top: 10px; 
+}
+.action-btn:hover { transform: translateY(-2px); opacity: 0.9; }
+.action-btn:active { transform: scale(0.98); }
+.action-btn.outline { background: transparent; border: 2px solid var(--accent); color: var(--accent); }
+.action-btn.danger { border-color: #ef4444; color: #ef4444; }
+.action-btn.danger:hover { background: #ef4444; color: #fff; }
+a.action-btn { display: block !important; text-align: center !important; text-decoration: none !important; box-sizing: border-box; margin-top: 20px; }
+.clear-btn { width: 100%; padding: 14px; background: transparent; border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 14px; color: #ef4444; cursor: pointer; margin-top: 15px; transition: 0.3s; }
+.clear-btn:hover { background: rgba(239, 68, 68, 0.1); border-color: #ef4444; }
+
+/* کارت نتیجه */
+.result-card { margin-top: 25px; padding: 25px; text-align: center; border-radius: 18px; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.1); display: none; }
+.result-card.active { display: block; }
+.result-value { font-size: 1.8rem; font-weight: 700; color: var(--accent); margin-bottom: 10px; }
+.copy-btn { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15); color: #fff; padding: 10px 20px; border-radius: 10px; cursor: pointer; transition: 0.3s; margin-top: 15px; }
+.copy-btn:hover { background: var(--accent); border-color: var(--accent); }
+.result-row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px dashed rgba(255,255,255,0.1); font-size: 0.95rem; }
+.result-row:last-child { border-bottom: none; }
+.result-row strong { color: var(--accent); }
+.result-sub { color: #ccc; font-size: 0.9rem; margin-top: 8px; }
+.result-hint { color: #888; font-size: 0.85rem; margin-top: 15px; }
+.result-row .result-label { color: #aaa; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+
+/* ماشین‌حساب */
+.calc-display { background: rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 25px 20px; text-align: left; direction: ltr; font-size: 2.2rem; font-weight: 700; min-height: 85px; overflow-x: auto; white-space: nowrap; margin-bottom: 20px; color: #fff; }
+.calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.calc-btn { padding: 22px 0; border-radius: 16px; border: 1px solid rgba(255,255,255,0.05); background: rgba(255,255,255,0.03); color: var(--text-color); font-size: 1.3rem; font-weight: 700; cursor: pointer; transition: 0.15s; }
+.calc-btn:hover { background: rgba(255,255,255,0.1); }
+.calc-btn:active { transform: scale(0.95); }
+.calc-btn.op { color: var(--accent); }
+.calc-btn.eq { background: var(--accent); color: #fff; }
+.calc-btn.fn { color: #ef4444; }
+
+/* نوار پیشرفت */
+.progress-bar-container { width: 100%; height: 14px; background: rgba(255,255,255,0.1); border-radius: 7px; margin-top: 20px; overflow: hidden; }
+.progress-bar-fill { height: 100%; background: var(--accent); border-radius: 7px; transition: width 0.5s ease; }
+
+/* تایمر و تنفس */
+.timer-display { font-size: 3.5rem; font-weight: 700; text-align: center; margin: 25px 0; color: var(--text-color); }
+.breath-circle { width: 160px; height: 160px; border-radius: 50%; background: rgba(168, 85, 247, 0.1); margin: 35px auto; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; font-weight: 700; transition: transform 4s ease-in-out; border: 2px solid var(--accent); }
+.breath-timer { font-size: 2.2rem; text-align: center; color: var(--accent); margin-bottom: 15px; }
+
+/* ساعت جهانی */
+.world-clock-card { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px; background: rgba(255,255,255,0.02); border-radius: 16px; margin-bottom: 12px; border: 1px solid rgba(255,255,255,0.05); }
+.country-badge { width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; border: 2px solid var(--accent); color: var(--accent); }
+
+/* گردونه شانس */
+.wheel-container { position: relative; width: 220px; height: 220px; margin: 30px auto; }
+.wheel { width: 100%; height: 100%; border-radius: 50%; border: 6px solid #1a1a1a; transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99); background-size: cover; }
+.wheel-pointer { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); border-left: 18px solid transparent; border-right: 18px solid transparent; border-top: 35px solid #ef4444; z-index: 10; }
+.wheel-item-row { display: flex; gap: 10px; margin-bottom: 10px; align-items: center; }
+.wheel-item-row input[type="text"] { flex: 2; padding: 10px 15px; border-radius: 10px; border: 1px solid var(--card-border); background: rgba(0,0,0,0.3); color: #fff; text-align: right; }
+.wheel-item-row input[type="color"] { flex: 0.5; height: 40px; border: none; border-radius: 10px; background: transparent; padding: 0; }
+.wheel-item-row button { background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 10px; width: 42px; height: 42px; cursor: pointer; font-size: 1.3rem; display: flex; align-items: center; justify-content: center; }
+.wheel-item-row button:hover { background: #ef4444; color: #fff; }
+.wheel-list-container { max-height: 220px; overflow-y: auto; margin-bottom: 20px; padding-right: 5px; }
+
+/* آپلود فایل */
+.upload-area { border: 2px dashed rgba(255,255,255,0.15); border-radius: 20px; padding: 40px 20px; text-align: center; cursor: pointer; transition: 0.3s; color: #aaa; background: rgba(255,255,255,0.01); }
+.upload-area:hover { border-color: var(--accent); color: var(--accent); }
+.upload-area input[type="file"] { display: none; }
+.upload-area .upload-icon { margin-bottom: 15px; opacity: 0.7; }
+.img-preview { max-width: 100%; border-radius: 15px; margin-top: 20px; display: block; border: 1px solid var(--card-border); }
+
+/* تبدیل واحد */
+.unit-row { display: flex; gap: 10px; align-items: center; margin-bottom: 15px; }
+.unit-row .form-control { flex: 2; font-size: 1.1rem; font-weight: 700; color: var(--accent); }
+.unit-row .custom-select { flex: 1.2; }
+
+/* توضیحات ابزار */
+.tool-description { padding: 25px; font-size: 0.9rem; line-height: 1.9; color: #bbb; border-right: 4px solid var(--accent); border-radius: 20px; background: rgba(255,255,255,0.02); }
+html[dir="ltr"] .tool-description { border-right: none; border-left: 4px solid var(--accent); }
+.tool-description h4 { color: var(--text-color); margin-bottom: 12px; }
+
+/* فوتر */
+.footer-rules { max-width: 600px; margin: 50px auto 30px; padding: 25px; text-align: center; font-size: 0.85rem; color: #888; line-height: 1.9; border-radius: 20px; }
+.footer-rules h4 { color: var(--text-color); margin-bottom: 15px; }
+
+/* بخش نظرات */
+.comments-section { max-width: 600px; margin: 40px auto 20px; padding: 25px; border-radius: 24px; background: var(--card-bg); border: 1px solid var(--card-border); }
+.comments-section .section-title { margin-top: 0; margin-bottom: 20px; }
+.comment-form { display: flex; flex-direction: column; gap: 15px; margin-bottom: 30px; }
+.comment-form .form-control { margin-bottom: 0; }
+.comment-form .action-btn { margin-top: 5px; }
+.comments-list { display: flex; flex-direction: column; gap: 15px; }
+.comment-item { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-radius: 16px; padding: 15px; }
+.comment-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.comment-header strong { color: var(--accent); font-size: 0.95rem; }
+.comment-date { font-size: 0.75rem; color: #888; }
+.comment-text { font-size: 0.9rem; line-height: 1.6; color: #ddd; word-break: break-word; }
+.loading-text, .no-comments { text-align: center; color: #888; font-size: 0.9rem; padding: 20px; }
+
+/* دکمه بازگشت به بالا */
+#scrollTopBtn { 
+    position: fixed; bottom: 25px; left: 25px; background: var(--accent); 
+    color: #fff; width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; 
+    cursor: pointer; border: none; opacity: 0; pointer-events: none; transition: opacity 0.3s, transform 0.3s; z-index: 99; 
+}
+#scrollTopBtn.show { opacity: 1; pointer-events: auto; }
+#scrollTopBtn:hover { transform: translateY(-3px); }
+html[dir="ltr"] #scrollTopBtn { left: auto; right: 25px; }
+
+/* اسکرول‌بار */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-color); }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 3px; }
+
+/* حالت تم روشن */
+body.light-mode { --bg-color: #f8fafc; --text-color: #0f172a; --card-bg: rgba(0,0,0,0.02); --card-border: rgba(0,0,0,0.08); }
+body.light-mode header { background: rgba(248,250,252,0.9); border-bottom: 1px solid rgba(0,0,0,0.05); }
+body.light-mode .form-control, body.light-mode .custom-select { color: #000; background: rgba(0,0,0,0.03); border-color: rgba(0,0,0,0.1); }
+body.light-mode .custom-select { background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23000000%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E"); }
+body.light-mode .custom-select option { background: #fff; color: #000; }
+body.light-mode .search-container input { background: #fff; border-color: #e2e8f0; color: #000; }
+body.light-mode .calc-display { background: rgba(0,0,0,0.05); color: #000; }
+body.light-mode .result-card { background: rgba(255,255,255,0.6); }
+body.light-mode .calc-btn { background: rgba(0,0,0,0.05); color: #000; }
+body.light-mode .icon-btn { background: rgba(0,0,0,0.05); color: #000; border-color: rgba(0,0,0,0.1); }
+body.light-mode .tool-description { color: #444; }
+body.light-mode .footer-rules { color: #555; }
+body.light-mode .comment-item { background: rgba(0,0,0,0.02); border-color: rgba(0,0,0,0.05); }
+body.light-mode .comment-text { color: #444; }
+body.light-mode .comment-form .form-control { background: #fff; }
+
+/* موبایل */
+@media (max-width: 380px) {
+    .tools-grid { gap: 10px; padding: 0 15px; }
+    .tool-card { padding: 12px 5px; border-radius: 16px; }
+    .tool-title-fa { font-size: 0.75rem; }
+    .tool-icon-container { width: 36px; height: 36px; }
+    .tools-grid.favorites-grid { grid-template-columns: repeat(3, 1fr); }
+}

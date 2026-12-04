@@ -1,0 +1,21 @@
+{
+  "name": "آنی ابزار | جعبه ابزار حرفه‌ای",
+  "short_name": "آنی ابزار",
+  "description": "مجموعه‌ای از بهترین ابزارهای کاربردی و رایگان",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080808",
+  "theme_color": "#080808",
+  "lang": "fa",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
