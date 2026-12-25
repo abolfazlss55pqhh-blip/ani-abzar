@@ -1,6 +1,7 @@
 /* theme2.css — تم «کریستال»: شیشه‌ای روشن و تمیز + انیمیشن‌های زنده (آخرین فایل CSS) */
 :root { --c: #8b5cf6; --r: 26px; --ease: cubic-bezier(.2, .8, .2, 1); --sy: 0; }
-html.boot-light body { background: #f3f5ff; }
+html.boot-light body { background: #eef2ff !important; color: #0f172a; }
+html.boot-light header { background: rgba(255,255,255,.75) !important; border-color: rgba(255,255,255,.85) !important; }
 body.light-mode { background: linear-gradient(160deg, #eef2ff 0%, #f8f3ff 45%, #e9fbff 100%) fixed; color: #0f172a; --card-bg: rgba(255,255,255,.62); --card-border: rgba(255,255,255,.95); --text-color: #0f172a; --accent: #7c3aed; --accent-glow: rgba(124,58,237,.3); }
 body:not(.light-mode) { background: radial-gradient(900px 600px at 85% -10%, #2a1d5e 0%, transparent 60%), radial-gradient(700px 500px at 0% 100%, #0b3a4d 0%, transparent 60%), #090a14 fixed; }
 .page-tool-bg { background: radial-gradient(620px 380px at 50% -40px, color-mix(in srgb, var(--c) 28%, transparent), transparent 70%) !important; }
@@ -121,7 +122,6 @@ body:not(.light-mode) .fx-aurora i:nth-child(3) { background: radial-gradient(ci
 .tools-grid .tool-card.t2-in .tool-icon-container::after { content: ''; position: absolute; inset: 0; border-radius: 18px; border: 2px solid var(--c); opacity: 0; pointer-events: none; animation: t2Ring2 3.2s ease-out infinite; animation-delay: calc(var(--i, 0) * -.35s); }
 @keyframes t2Ring2 { 0% { transform: scale(1); opacity: .55; } 100% { transform: scale(1.55); opacity: 0; } }
 .t2-chips i { box-shadow: none; }
-#liteToggle { font-size: 1rem; } #liteToggle.on { background: var(--accent); color: #fff; }
 /* حالت سبک: بدون ذره و حرکت‌های دائمی */
 .t2-lite .t2-canvas { display: none; }
 .t2-lite .fx-aurora i, .t2-lite .logo, .t2-lite #scrollTopBtn, .t2-lite .t2-chips i, .t2-lite .t2-hero .orb, .t2-lite .t2-hero .orb::before, .t2-lite .t2-hero .orb::after { animation: none !important; }

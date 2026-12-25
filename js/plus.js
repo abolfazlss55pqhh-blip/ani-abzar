@@ -63,7 +63,8 @@
         }
         if (id === 'timer') {
             const d = $('timerDisplay');
-            const c = d && mark('presets', root, () => { const w = document.createElement('div'); w.className = 'plus-chips plus-presets'; [[1, 'یک دقیقه'], [5, '۵ دقیقه'], [10, '۱۰ دقیقه'], [25, 'پومودورو ۲۵']].forEach(([m, l]) => { const s = document.createElement('button'); s.className = 'copy-btn'; s.textContent = l; s.onclick = () => { ToolLogic.timerReset(); $('timerMin').value = m; $('timerSec').value = 0; ToolLogic.timerUpdateDisplay(); }; w.appendChild(s); }); return w; });
+            const presets = fa() ? [[1, 'یک دقیقه'], [5, '۵ دقیقه'], [10, '۱۰ دقیقه'], [25, 'پومودورو ۲۵']] : [[1, '1 min'], [5, '5 min'], [10, '10 min'], [25, 'Pomodoro 25']];
+            const c = d && mark('presets', root, () => { const w = document.createElement('div'); w.className = 'plus-chips plus-presets'; presets.forEach(([m, l]) => { const s = document.createElement('button'); s.className = 'copy-btn'; s.textContent = l; s.onclick = () => { ToolLogic.timerReset(); $('timerMin').value = m; $('timerSec').value = 0; ToolLogic.timerUpdateDisplay(); }; w.appendChild(s); }); return w; });
             if (c) d.insertAdjacentElement('afterend', c);
         }
         if (id === 'interest') {
@@ -99,7 +100,8 @@
             }
             if (id === 'password' && ToolLogic.lastPass) {
                 const p = ToolLogic.lastPass, pool = (/[a-z]/.test(p) ? 26 : 0) + (/[A-Z]/.test(p) ? 26 : 0) + (/\d/.test(p) ? 10 : 0) + (/[^A-Za-z0-9]/.test(p) ? 32 : 0), bits = Math.round(p.length * Math.log2(pool || 1));
-                const lv = bits < 40 ? ['ضعیف', '#ef4444'] : bits < 60 ? ['متوسط', '#f59e0b'] : bits < 80 ? ['قوی', '#10b981'] : ['عالی', '#06b6d4'];
+                const LV = fa() ? ['ضعیف', 'متوسط', 'قوی', 'عالی'] : ['Weak', 'Medium', 'Strong', 'Excellent'];
+                const lv = bits < 40 ? [LV[0], '#ef4444'] : bits < 60 ? [LV[1], '#f59e0b'] : bits < 80 ? [LV[2], '#10b981'] : [LV[3], '#06b6d4'];
                 add('strength', `<div class="plus-meter"><i style="width:${Math.min(100, bits / 1.28)}%;background:${lv[1]}"></i></div><div class="result-sub" style="color:${lv[1]}">${lv[0]} — ${Utils.fmt(bits)} bit</div>`);
             }
             if (id === 'age') {
@@ -107,8 +109,9 @@
                 if (!jy || !jm || !jd) return;
                 const t = Calendar.todayJalali(), tj = Calendar.j2d(t.jy, t.jm, t.jd), mk = y => Calendar.j2d(y, jm, Math.min(jd, Calendar.daysInMonth(y, jm)));
                 let nb = mk(t.jy); if (nb < tj) nb = mk(t.jy + 1);
-                const wd = ['دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه', 'شنبه', 'یکشنبه'][Calendar.j2d(jy, jm, jd) % 7];
-                add('ageplus', `<div class="result-row"><span class="result-label">روز هفته‌ی تولد</span><strong>${wd}</strong></div><div class="result-row"><span class="result-label">تولد بعدی</span><strong>${nb === tj ? 'امروز 🎉' : Utils.fmt(nb - tj) + ' روز دیگر'}</strong></div>`);
+                const wd = (fa() ? ['دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه', 'شنبه', 'یکشنبه'] : ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'])[Calendar.j2d(jy, jm, jd) % 7];
+                const nxt = nb === tj ? fa() ? 'امروز 🎉' : 'Today 🎉' : Utils.fmt(nb - tj) + (fa() ? ' روز دیگر' : ' days to go');
+                add('ageplus', `<div class="result-row"><span class="result-label">${fa() ? 'روز هفته‌ی تولد' : 'Birth weekday'}</span><strong>${wd}</strong></div><div class="result-row"><span class="result-label">${fa() ? 'تولد بعدی' : 'Next birthday'}</span><strong>${nxt}</strong></div>`);
             }
         } catch (e) { console.warn(e); }
     }
@@ -182,7 +185,7 @@
 
     /* ---------- ۷) دکمه‌ی نصب ---------- */
     let prompt = null;
-    window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); prompt = e; if ($('plusInstall')) return; const b = document.createElement('button'); b.id = 'plusInstall'; b.textContent = '📲 نصب برنامه'; b.onclick = () => { prompt.prompt(); prompt.userChoice.finally(() => b.remove()); }; document.body.appendChild(b); });
+    window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); prompt = e; if ($('plusInstall')) return; const b = document.createElement('button'); b.id = 'plusInstall'; b.textContent = fa() ? '📲 نصب برنامه' : '📲 Install app'; b.onclick = () => { prompt.prompt(); prompt.userChoice.finally(() => b.remove()); }; document.body.appendChild(b); });
     window.addEventListener('appinstalled', () => { const b = $('plusInstall'); if (b) b.remove(); });
     kick();
 })();

@@ -40,7 +40,7 @@
     <link rel="stylesheet" href="css/theme2.css" />
     <link rel="stylesheet" href="css/extra.css" />
     <link rel="stylesheet" href="css/flag.css" />
-      <script>try{if(!localStorage.getItem("theme"))document.documentElement.className+=" boot-light"}catch(e){}</script>
+      <script>try{var th=localStorage.getItem("theme");if(!th||th==="light")document.documentElement.classList.add("boot-light")}catch(e){document.documentElement.classList.add("boot-light")}</script>
   </head>
   <body>
     <noscript><p style="text-align:center;padding:40px;color:#fff">برای استفاده از ابزارها باید جاوااسکریپت فعال باشد.</p></noscript>

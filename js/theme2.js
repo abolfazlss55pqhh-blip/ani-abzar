@@ -7,11 +7,9 @@
     // پیش‌فرض: تم روشن برای بازدیدکننده‌ی جدید (قبل از اجرای Router.init)
     if (Store.get('theme', '__') === '__') AppState.theme = 'light';
 
-    /* ---------- حالت سبک (خودکار برای دستگاه ضعیف + کلید دستی) ---------- */
+    /* ---------- حالت انیمیشن: همیشه فعال در ورود به سایت؛ فقط اگر کاربر در سیستم‌عامل «کاهش حرکت» را روشن کرده باشد سبک می‌شود ---------- */
     const root = document.documentElement;
-    const weak = (navigator.deviceMemory && navigator.deviceMemory <= 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
-    const stored = Store.get('lite', '__');
-    if (reduce || (stored === '__' ? weak : stored === '1')) root.classList.add('t2-lite');
+    if (reduce) root.classList.add('t2-lite');
     const lite = () => root.classList.contains('t2-lite');
 
     /* ---------- ذرات شناور (سبک: اسپرایت از پیش ساخته‌شده، بدون shadowBlur، ۳۰ فریم) ---------- */
@@ -42,9 +40,7 @@
     addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
     document.addEventListener('visibilitychange', start);
     start();
-    window.T2 = { start, toggleLite() { root.classList.toggle('t2-lite'); Store.set('lite', lite() ? '1' : '0'); start(); const b = document.getElementById('liteToggle'); if (b) b.classList.toggle('on', lite()); } };
-    const ha = document.querySelector('.header-actions');
-    if (ha && !document.getElementById('liteToggle')) { const b = document.createElement('button'); b.className = 'icon-btn' + (lite() ? ' on' : ''); b.id = 'liteToggle'; b.textContent = '⚡'; b.title = 'حالت سبک (کاهش انیمیشن‌ها)'; b.setAttribute('aria-label', 'حالت سبک'); b.onclick = () => T2.toggleLite(); ha.prepend(b); }
+    window.T2 = { start };
 
     /* ---------- ورود با اسکرول ---------- */
     const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
