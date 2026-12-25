@@ -1,10 +1,10 @@
-/* flag.css — جایگاه پرچم متحرک در وسط هدر */
+/* flag.css — پرچم متحرک ایران، دقیقاً در وسط هدر (هم‌اندازه‌ی لوگو) */
 header { position: sticky; }
-.hdr-flag { position: absolute; left: 50%; top: 50%; width: 97px; height: 60px; translate: -50% -50%; scale: var(--fs, 1); cursor: default; transition: scale .35s cubic-bezier(.2, .8, .2, 1); z-index: 2; }
-.hdr-flag canvas { display: block; position: relative; z-index: 1; }
-.hdr-flag::before { content: ''; position: absolute; inset: 2px -8px; z-index: 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(35,159,64,.26), rgba(218,0,0,.12) 62%, transparent); opacity: .6; animation: flagGlow 3.6s ease-in-out infinite; }
-.hdr-flag.proc { width: 76px; height: 52px; }
-.hdr-flag:hover { scale: calc(var(--fs, 1) * 1.14); }
+.hdr-flag { position: absolute; left: 50%; top: calc(50% + env(safe-area-inset-top, 0px) / 2); height: 60px; aspect-ratio: 280 / 172; translate: -50% -50%; scale: var(--fs, 1); cursor: default; transition: scale .35s cubic-bezier(.2, .8, .2, 1); z-index: 2; }
+.hdr-flag picture, .hdr-flag img { display: block; width: 100%; height: 100%; }
+.hdr-flag img { object-fit: contain; -webkit-user-drag: none; user-select: none; }
+.hdr-flag::before { content: ''; position: absolute; inset: 2px -8px; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgba(35,159,64,.26), rgba(218,0,0,.12) 62%, transparent); opacity: .6; animation: flagGlow 3.6s ease-in-out infinite; pointer-events: none; }
+.hdr-flag:hover { scale: calc(var(--fs, 1) * 1.12); }
 @keyframes flagGlow { 50% { opacity: .35; transform: scale(1.12); } }
-@media (prefers-reduced-motion: reduce) { .hdr-flag::before { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .hdr-flag::before { animation: none; } .hdr-flag { transition: none; } }
 .t2-lite .hdr-flag::before { animation: none; }

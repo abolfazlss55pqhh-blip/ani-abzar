@@ -37,3 +37,112 @@
 .about-team div { padding: 14px 6px; border-radius: 18px; background: rgba(124,58,237,.07); display: flex; flex-direction: column; gap: 4px; }
 .about-team i { width: 46px; height: 46px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 800; color: #fff; background: linear-gradient(135deg, var(--c), #ec4899); }
 .about-team small { opacity: .6; } .about-note { color: #ef4444; font-weight: 700; margin-top: 16px; }
+
+/* ============ ابزارهای مرتبط ============ */
+.plus-related { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--card-border); }
+.plus-related h5 { margin: 0 0 10px; font-size: .85rem; color: var(--accent); }
+.plus-related-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.plus-related button { display: flex; align-items: center; gap: 8px; padding: 9px 11px; border-radius: 14px; border: 1px solid var(--card-border); background: var(--card-bg); color: inherit; cursor: pointer; font-family: inherit; font-size: .8rem; font-weight: 700; line-height: 1.5; text-align: start; transition: transform .2s, border-color .2s; }
+.plus-related button:hover { transform: translateY(-2px); border-color: var(--accent); }
+.plus-related button svg { width: 18px; height: 18px; flex: 0 0 18px; color: var(--accent); }
+
+/* ============ ماشین‌حساب مهندسی ============ */
+.calc-bar { display: flex; align-items: center; gap: 10px; margin: -8px 0 14px; min-height: 30px; }
+.calc-modebtn { padding: 5px 12px; border-radius: 999px; border: 1.5px solid var(--accent); background: transparent; color: var(--accent); font-weight: 800; font-size: .75rem; cursor: pointer; font-family: inherit; letter-spacing: .5px; }
+.calc-modebtn:hover { background: var(--accent); color: #fff; }
+.calc-sub { flex: 1; min-width: 0; text-align: start; font-size: .82rem; opacity: .7; direction: ltr; unicode-bidi: plaintext; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.calc-grid.sci { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.calc-grid.sci .calc-btn { padding: 16px 0; font-size: 1.12rem; border-radius: 14px; }
+.calc-grid.sci .calc-btn.sm { font-size: .9rem; }
+.calc-grid.sci .calc-btn.op.sm { color: var(--accent); }
+.calc-grid.sci .calc-btn.eq { background-image: linear-gradient(135deg, var(--c, var(--accent)), color-mix(in srgb, var(--c, var(--accent)) 55%, #ec4899)); }
+
+/* ============ یادآور تولد و مناسبت ============ */
+.bk-list { display: flex; flex-direction: column; gap: 9px; margin-top: 16px; }
+.bk-item { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 16px; border: 1px solid var(--card-border); background: var(--card-bg); }
+.bk-item.today { border-color: var(--accent); box-shadow: 0 10px 24px -16px var(--accent); }
+.bk-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; text-align: start; }
+.bk-main b { font-size: .92rem; overflow-wrap: anywhere; }
+.bk-main small { font-size: .72rem; opacity: .7; }
+.bk-days strong { font-size: .8rem; color: var(--accent); white-space: nowrap; }
+.bk-del { margin: 0; padding: 6px 10px; border-radius: 10px; font-size: .8rem; line-height: 1; }
+
+/* ============ دسترس‌پذیری و کنتراست بهتر در تم روشن ============ */
+body.light-mode .result-hint, body.light-mode .plus-details small, body.light-mode .tool-sub, body.light-mode .about-team small, body.light-mode .plus-recent h3, body.light-mode .bk-main small, body.light-mode .cal-grid > span, body.light-mode .cal-day small { color: #475569; opacity: 1; }
+body.light-mode .plus-details p, body.light-mode .plus-details ol, body.light-mode .about-card p, body.light-mode .about-card ul, body.light-mode .plus-faq p, body.light-mode .t2-hero p { opacity: .95; color: #1e293b; }
+body.light-mode .result-row .result-label { color: #475569; }
+body.light-mode .plus-chips span { background: rgba(124,58,237,.1); border-color: rgba(124,58,237,.35); color: #1e1b4b; }
+body.light-mode .plus-related button { background: rgba(255,255,255,.75); border-color: rgba(15,23,42,.1); }
+body.light-mode .cal-day { background: rgba(255,255,255,.75); border-color: rgba(15,23,42,.12); }
+body.light-mode .cal-day.sel { background: var(--c); }
+body.light-mode .bk-item { background: rgba(255,255,255,.72); border-color: rgba(15,23,42,.1); }
+body.light-mode .plus-table td { border-top-color: rgba(15,23,42,.1); }
+body.light-mode .calc-sub { color: #475569; opacity: 1; }
+body.light-mode .cook-note, body.light-mode .search-icon { color: #475569; }
+body.light-mode .custom-select option { background: #fff; color: #0f172a; }
+.icon-btn, .category-btn, .copy-btn, .back-btn, .fav-btn { touch-action: manipulation; }
+[role="button"]:focus-visible, button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ============ موبایل: صفحات ابزار، فرم‌ها، جدول اقساط و تقویم ============ */
+@media (max-width: 639px) {
+    .tool-header { padding: 14px 12px 8px; }
+    .tool-header h2 { font-size: 1.08rem; }
+    .tool-header-right { gap: 9px; min-width: 0; }
+    .tool-content-wrapper { padding: 0 11px; }
+    .tool-content { padding: 15px 13px; border-radius: 20px; margin-bottom: 18px; }
+    .tool-description { padding: 15px 13px !important; border-radius: 18px !important; }
+    .t2-hero { width: calc(100% - 22px); padding: 12px 13px; gap: 11px; border-radius: 20px; margin-bottom: 12px; }
+    .t2-hero .orb { flex: 0 0 50px; height: 50px; border-radius: 16px; }
+    .t2-hero .orb svg { width: 25px; height: 25px; }
+    .t2-hero p { font-size: .8rem; line-height: 1.75; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { font-size: .84rem; margin-bottom: 7px; }
+    .custom-select, .form-control { font-size: .88rem; border-radius: 13px; }
+    #page-tool .form-control, #page-tool .custom-select { min-height: 46px; border-radius: 14px; }
+    .grid-2 { gap: 9px; }
+    .date-selectors { gap: 6px; }
+    .unit-row { gap: 7px; }
+    .unit-row .form-control, .unit-row .custom-select { font-size: .86rem; }
+    .result-card { padding: 15px 11px; margin-top: 18px; }
+    .result-value { font-size: 1.42rem; overflow-wrap: anywhere; }
+    .result-row { font-size: .86rem; gap: 4px 8px; flex-wrap: wrap; padding: 10px 0; }
+    .result-row strong { overflow-wrap: anywhere; text-align: end; }
+    .result-sub { font-size: .82rem; }
+    .action-btn { padding: 13px 12px; font-size: .94rem; }
+    .copy-btn { padding: 9px 16px; }
+    .plus-table { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .plus-table table { min-width: 440px; font-size: .7rem; }
+    .plus-table th, .plus-table td { padding: 7px 5px; white-space: nowrap; }
+    .plus-details ol { font-size: .84rem; padding-right: 18px; }
+    .plus-related-grid { gap: 7px; }
+    .plus-related button { padding: 8px 9px; font-size: .74rem; }
+    .cal-grid { gap: 4px; }
+    .cal-day { border-radius: 10px; }
+    .cal-day b { font-size: .86rem; } .cal-day small { font-size: .52rem; }
+    .cal-day u { bottom: 3px; width: 4px; height: 4px; }
+    .cal-grid > span { font-size: .68rem; padding: 2px 0; }
+    .cal-nav { font-size: .98rem; margin-bottom: 8px; }
+    .cal-nav .copy-btn { min-width: 36px; padding: 5px 10px; font-size: 1.05rem; }
+    .calc-display { font-size: 1.65rem; padding: 16px 13px; min-height: 64px; margin-bottom: 10px; border-radius: 14px; }
+    .calc-bar { margin: -2px 0 10px; }
+    .calc-grid.sci { gap: 6px; }
+    .calc-grid.sci .calc-btn { padding: 13px 0; font-size: 1rem; border-radius: 12px; }
+    .calc-grid.sci .calc-btn.sm { font-size: .78rem; }
+    .timer-display { font-size: 2.7rem; }
+    .wheel-container { width: 196px; height: 196px; }
+    .breath-circle { width: 140px; height: 140px; }
+    .about-wrap { padding: 10px; }
+    .about-card { padding: 16px 14px; }
+    .about-team { gap: 6px; } .about-team i { width: 38px; height: 38px; }
+    .about-empty { min-width: 84px; }
+    .t4-links { flex-wrap: wrap; gap: 8px 16px; }
+    .PD-file, .pd-file { font-size: .8rem; }
+    .plus-chips span { font-size: .73rem; padding: 4px 10px; }
+}
+@media (max-width: 359px) {
+    .grid-2 { gap: 7px; }
+    .calc-grid.sci { gap: 5px; }
+    .calc-grid.sci .calc-btn { padding: 11px 0; font-size: .9rem; }
+    .calc-grid.sci .calc-btn.sm { font-size: .7rem; }
+    .date-selectors { gap: 4px; }
+}

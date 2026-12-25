@@ -67,7 +67,7 @@ const TOOLS = [
     { id: 'interest', cat: 'financial', title: 'سود بانکی', color: '#0ea5e9', icon: '<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline>', desc: 'محاسبه سود سپرده‌های بانکی کوتاه‌مدت و بلندمدت.' },
     { id: 'vat', cat: 'financial', title: 'مالیات و تخفیف', color: '#f59e0b', icon: '<line x1="19" y1="5" x2="5" y2="19"></line><circle cx="6.5" cy="6.5" r="2.5"></circle><circle cx="17.5" cy="17.5" r="2.5"></circle>', desc: 'محاسبه مالیات بر ارزش افزوده و تخفیف فروشگاهی.' },
     { id: 'electric', cat: 'financial', title: 'مصرف برق', color: '#f97316', icon: '<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>', desc: 'محاسبه هزینه مصرف برق لوازم خانگی.' },
-    { id: 'calc', cat: 'financial', title: 'ماشین‌حساب', color: '#f43f5e', icon: '<rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><path d="M16 10h.01M12 10h.01M8 10h.01M16 14h.01M12 14h.01M8 14h.01M16 18h.01M12 18h.01M8 18h.01"></path>', desc: 'ماشین‌حساب مدرن برای محاسبات روزانه.' },
+    { id: 'calc', cat: 'financial', title: 'ماشین‌حساب مهندسی', color: '#f43f5e', icon: '<rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><path d="M16 10h.01M12 10h.01M8 10h.01M16 14h.01M12 14h.01M8 14h.01M16 18h.01M12 18h.01M8 18h.01"></path>', desc: 'ماشین‌حساب مهندسی با توابع علمی، پرانتز، توان، فاکتوریل و درصد هوشمند.' },
 
     /* ---------- سلامت ---------- */
     { id: 'tdee', cat: 'health', title: 'کالری روزانه', color: '#ef4444', icon: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path>', desc: 'محاسبه کالری مورد نیاز روزانه برای حفظ یا کاهش وزن.' },
@@ -102,7 +102,7 @@ const TOOLS_EN = {
     interest:    { title: 'Interest Calc',       desc: 'Calculate bank deposit interest.' },
     vat:         { title: 'VAT & Discount',      desc: 'Calculate VAT and store discounts.' },
     electric:    { title: 'Electricity Cost',    desc: 'Calculate electricity cost of home appliances.' },
-    calc:        { title: 'Calculator',          desc: 'Modern calculator for daily use.' },
+    calc:        { title: 'Scientific Calculator', desc: 'Scientific calculator with trig, log and root functions, parentheses, powers and smart percent.' },
     tdee:        { title: 'Daily Calories',      desc: 'Calculate daily calorie needs.' },
     water:       { title: 'Water Intake',        desc: 'Calculate daily water needs.' },
     breath:      { title: 'Breathing Exercise',  desc: 'Deep breathing exercise for relaxation.' },

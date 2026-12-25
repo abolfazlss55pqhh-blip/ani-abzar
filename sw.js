@@ -4,7 +4,7 @@
    (کاربر هم آفلاین کار می‌کند و هم نسخه‌ی جدید را از بازدید بعدی می‌گیرد)
    ============================================================ */
 
-const CACHE_NAME = 'abzarak-v18';          // با هر انتشار بزرگ این عدد را زیاد کنید
+const CACHE_NAME = 'abzarak-v19';          // با هر انتشار بزرگ این عدد را زیاد کنید
 const CDN_CACHE = 'abzarak-cdn-v1';
 
 const ASSETS_TO_CACHE = [
@@ -27,11 +27,14 @@ const ASSETS_TO_CACHE = [
     './js/tools4.js',
     './js/content.js',
     './js/tools5.js',
+    './js/tools6.js',
     './js/vendor/pdf-lib.min.js',
     './css/extra.css',
     './css/flag.css',
     './js/flag.js',
-    './assets/flag-sprite.webp',
+    './assets/iran-flag.webp',
+    './assets/iran-flag.gif',
+    './assets/iran-flag-still.png',
     './robots.txt',
     './sitemap.xml',
     './js/money.js',

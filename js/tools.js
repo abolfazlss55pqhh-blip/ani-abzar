@@ -49,15 +49,18 @@ const Tools = {
                 ${Utils.clearButton(() => { ['elPower','elHours','elDays','elPrice'].forEach(i => { const e = document.getElementById(i); if (e) e.value = ''; }); Utils.hideResult('resBox'); })}
             `;
 
-            /* ============ ماشین‌حساب ============ */
+            /* ============ ماشین‌حساب مهندسی ============ */
             case 'calc': return `
-                <div class="calc-display" id="calcDisplay">0</div>
-                <div class="calc-grid">
-                    <button class="calc-btn fn" onclick="ToolLogic.calcClear()">C</button><button class="calc-btn fn" onclick="ToolLogic.calcBack()">⌫</button><button class="calc-btn op" onclick="ToolLogic.calcOp('%')">%</button><button class="calc-btn op" onclick="ToolLogic.calcOp('/')">÷</button>
-                    <button class="calc-btn" onclick="ToolLogic.calcNum('7')">7</button><button class="calc-btn" onclick="ToolLogic.calcNum('8')">8</button><button class="calc-btn" onclick="ToolLogic.calcNum('9')">9</button><button class="calc-btn op" onclick="ToolLogic.calcOp('*')">×</button>
-                    <button class="calc-btn" onclick="ToolLogic.calcNum('4')">4</button><button class="calc-btn" onclick="ToolLogic.calcNum('5')">5</button><button class="calc-btn" onclick="ToolLogic.calcNum('6')">6</button><button class="calc-btn op" onclick="ToolLogic.calcOp('-')">−</button>
-                    <button class="calc-btn" onclick="ToolLogic.calcNum('1')">1</button><button class="calc-btn" onclick="ToolLogic.calcNum('2')">2</button><button class="calc-btn" onclick="ToolLogic.calcNum('3')">3</button><button class="calc-btn op" onclick="ToolLogic.calcOp('+')">+</button>
-                    <button class="calc-btn" onclick="ToolLogic.calcNum('0')" style="grid-column: span 2;">0</button><button class="calc-btn" onclick="ToolLogic.calcNum('.')">.</button><button class="calc-btn eq" onclick="ToolLogic.calcEquals()">=</button>
+                <div class="calc-display" id="calcDisplay" aria-live="polite">0</div>
+                <div class="calc-bar"><button class="calc-modebtn" id="calcMode" onclick="ToolLogic.calcToggleAngle()" title="${isFa ? 'تغییر درجه / رادیان' : 'Toggle DEG / RAD'}">DEG</button><span id="calcSub" class="calc-sub"></span></div>
+                <div class="calc-grid sci">
+                    <button class="calc-btn fn" onclick="ToolLogic.calcClear()" aria-label="Clear">C</button><button class="calc-btn fn" onclick="ToolLogic.calcBack()" aria-label="Backspace">⌫</button><button class="calc-btn op" onclick="ToolLogic.calcOpen('(')">(</button><button class="calc-btn op" onclick="ToolLogic.calcOpen(')')">)</button><button class="calc-btn op" onclick="ToolLogic.calcOp('/')">÷</button>
+                    <button class="calc-btn fn sm" onclick="ToolLogic.calcFn('sin(')">sin</button><button class="calc-btn fn sm" onclick="ToolLogic.calcFn('cos(')">cos</button><button class="calc-btn fn sm" onclick="ToolLogic.calcFn('tan(')">tan</button><button class="calc-btn fn sm" onclick="ToolLogic.calcFn('ln(')">ln</button><button class="calc-btn fn sm" onclick="ToolLogic.calcFn('log(')">log</button>
+                    <button class="calc-btn op sm" onclick="ToolLogic.calcOp('^')" title="${isFa ? 'توان' : 'Power'}">xʸ</button><button class="calc-btn op sm" onclick="ToolLogic.calcSq()" title="${isFa ? 'مجذور' : 'Square'}">x²</button><button class="calc-btn op sm" onclick="ToolLogic.calcFn('sqrt(')" title="${isFa ? 'جذر' : 'Square root'}">√</button><button class="calc-btn op sm" onclick="ToolLogic.calcConst('pi')" title="π">π</button><button class="calc-btn op sm" onclick="ToolLogic.calcConst('e')" title="e">e</button>
+                    <button class="calc-btn" onclick="ToolLogic.calcNum('7')">7</button><button class="calc-btn" onclick="ToolLogic.calcNum('8')">8</button><button class="calc-btn" onclick="ToolLogic.calcNum('9')">9</button><button class="calc-btn op sm" onclick="ToolLogic.calcOp('%')" title="${isFa ? 'درصد' : 'Percent'}">%</button><button class="calc-btn op" onclick="ToolLogic.calcOp('*')">×</button>
+                    <button class="calc-btn" onclick="ToolLogic.calcNum('4')">4</button><button class="calc-btn" onclick="ToolLogic.calcNum('5')">5</button><button class="calc-btn" onclick="ToolLogic.calcNum('6')">6</button><button class="calc-btn op sm" onclick="ToolLogic.calcInv()" title="${isFa ? 'یک تقسیم بر عدد' : 'Reciprocal'}">1/x</button><button class="calc-btn op" onclick="ToolLogic.calcOp('-')">−</button>
+                    <button class="calc-btn" onclick="ToolLogic.calcNum('1')">1</button><button class="calc-btn" onclick="ToolLogic.calcNum('2')">2</button><button class="calc-btn" onclick="ToolLogic.calcNum('3')">3</button><button class="calc-btn op sm" onclick="ToolLogic.calcOp('!')" title="${isFa ? 'فاکتوریل' : 'Factorial'}">n!</button><button class="calc-btn op" onclick="ToolLogic.calcOp('+')">+</button>
+                    <button class="calc-btn op sm" onclick="ToolLogic.calcNeg()" title="${isFa ? 'تغییر علامت' : 'Plus / minus'}">±</button><button class="calc-btn" onclick="ToolLogic.calcNum('0')">0</button><button class="calc-btn" onclick="ToolLogic.calcNum('.')">.</button><button class="calc-btn op sm" onclick="ToolLogic.calcAns()" title="Ans">Ans</button><button class="calc-btn eq" onclick="ToolLogic.calcEquals()">=</button>
                 </div>
             `;
 
@@ -186,9 +189,10 @@ const Tools = {
                 <div id="resBox" class="result-card"><div id="passContent" style="word-break:break-all; font-family:monospace; font-size:1.2rem; direction:ltr;"></div></div>
             `;
 
-            /* ============ تولید QR Code ============ */
+            /* ============ تولید QR Code (متن / وای‌فای / کارت ویزیت) ============ */
             case 'qrcode': return `
-                <div class="form-group"><label>${isFa ? 'متن یا لینک خود را وارد کنید' : 'Enter text or link'}</label><textarea id="qrText" class="form-control" rows="3" placeholder="https://example.com"></textarea></div>
+                <div class="form-group"><label>${isFa ? 'نوع QR' : 'QR type'}</label><select id="qrMode" class="custom-select" onchange="ToolLogic.qrMode()"><option value="text">${isFa ? 'متن یا لینک' : 'Text or link'}</option><option value="wifi">${isFa ? 'اتصال به وای‌فای' : 'Wi-Fi network'}</option><option value="vcard">${isFa ? 'کارت ویزیت' : 'Contact card (vCard)'}</option></select></div>
+                <div id="qrFields"></div>
                 <button class="action-btn" onclick="ToolLogic.qrcode()">${isFa ? 'ساخت QR Code' : 'Generate QR'}</button>
                 <div id="resBox" class="result-card" style="display:flex; flex-direction:column; align-items:center;"><div id="qrContent"></div></div>
             `;
@@ -282,89 +286,202 @@ const ToolLogic = {
             Utils.showResult('resBox', `<div class="result-value">${Utils.fmt(cost)} ${isFa ? 'ریال' : 'Rial'}</div><div class="result-sub">${isFa ? 'هزینه مصرف' : 'Total Cost'}</div><div class="result-row"><span class="result-label">${isFa ? 'مصرف (kWh)' : 'Consumption (kWh)'}</span><strong>${Utils.fmt(kwh)}</strong></div><button class="copy-btn" onclick="Utils.copyFrom('resBox', this)">${Utils.t().copy}</button>`);
         } catch (e) { console.error(e); }
     },
-    calcState: { expr: '0', justEvaluated: false },
+    calcState: { expr: '0', justEvaluated: false, lastExpr: '', lastAns: '0' },
+    calcAngle: Store.get('calcAngle', 'deg') === 'rad' ? 'rad' : 'deg',
     calcLastNumber(expr) { const m = expr.match(/[\d.]+$/); return m ? m[0] : ''; },
+    calcEndsValue(expr) { return /(?:\d|\))$/.test(expr) || /pi$/.test(expr) || /e$/.test(expr); },
     calcNum(n) {
         const s = ToolLogic.calcState;
-        if (s.justEvaluated || s.expr === 'Error') { s.expr = '0'; s.justEvaluated = false; }
+        if (s.justEvaluated || s.expr === 'Error') { s.expr = '0'; s.justEvaluated = false; s.lastExpr = ''; }
         if (n === '.') {
-            if (/%$/.test(s.expr)) return;
             if (ToolLogic.calcLastNumber(s.expr).includes('.')) return;
-            if (!/[\d]$/.test(s.expr)) s.expr += '0';
+            const last = s.expr.slice(-1);
+            if (/[\d]/.test(last)) s.expr += '.';
+            else if (['+', '-', '*', '/', '^', '('].includes(last)) s.expr += '0.';
+            else return;
+            ToolLogic.calcRender(); return;
         }
-        if (/%$/.test(s.expr)) return;
-        if (s.expr === '0' && n !== '.') s.expr = n; else s.expr += n;
+        if (s.expr === '0') s.expr = n; else s.expr += n;
         ToolLogic.calcRender();
     },
     calcOp(op) {
         const s = ToolLogic.calcState;
         if (s.expr === 'Error') s.expr = '0';
         s.justEvaluated = false;
+        if (op === '%' || op === '!') {                 // درصد و فاکتوریل فقط بعد از یک مقدار
+            if (!ToolLogic.calcEndsValue(s.expr)) return;
+            s.expr += op; ToolLogic.calcRender(); return;
+        }
         const last = s.expr.slice(-1);
-        if (op === '%') {
-            if (!/\d/.test(last)) return;             // درصد فقط بعد از عدد
-            s.expr += '%';
+        if (['+', '-', '*', '/', '^'].includes(last)) {
+            if (!(last === '^' && op === '-')) s.expr = s.expr.slice(0, -1);   // جایگزینی عملگر قبلی (بعد از ^ منفی مجاز است: 2^-3)
+        } else if (last === '.') s.expr = s.expr.slice(0, -1);
+        else if (last === '(' && op !== '-') return;
+        s.expr += op;
+        ToolLogic.calcRender();
+    },
+    calcOpen(p) {
+        const s = ToolLogic.calcState;
+        if (s.expr === 'Error') s.expr = '0';
+        if (p === '(') {
+            if (s.justEvaluated || s.expr === '0') { s.expr = '('; s.justEvaluated = false; s.lastExpr = ''; }
+            else s.expr += '(';
         } else {
-            if (['+', '-', '*', '/'].includes(last)) s.expr = s.expr.slice(0, -1);  // جایگزینی عملگر قبلی
-            else if (last === '.') s.expr = s.expr.slice(0, -1);
-            s.expr += op;
+            const o = (s.expr.match(/\(/g) || []).length, c = (s.expr.match(/\)/g) || []).length;
+            if (o > c && ToolLogic.calcEndsValue(s.expr)) s.expr += ')';
         }
         ToolLogic.calcRender();
     },
-    calcClear() { ToolLogic.calcState.expr = '0'; ToolLogic.calcState.justEvaluated = false; ToolLogic.calcRender(); },
-    calcBack() { const s = ToolLogic.calcState; if (s.justEvaluated || s.expr === 'Error') { s.expr = '0'; s.justEvaluated = false; } else s.expr = s.expr.length > 1 ? s.expr.slice(0, -1) : '0'; ToolLogic.calcRender(); },
-    // ارزیابی امن عبارت (بدون eval / Function). 200+10% = 220 ، 50*10% = 5
+    calcFn(name) {                                      // sin( cos( tan( ln( log( sqrt(
+        const s = ToolLogic.calcState;
+        if (s.expr === 'Error') s.expr = '0';
+        if (s.justEvaluated) { s.expr = name + s.lastAns + ')'; s.justEvaluated = false; s.lastExpr = ''; }
+        else if (s.expr === '0') s.expr = name;
+        else s.expr += name;
+        ToolLogic.calcRender();
+    },
+    calcConst(c) {
+        const s = ToolLogic.calcState;
+        if (s.expr === 'Error') s.expr = '0';
+        if (s.justEvaluated || s.expr === '0') { s.expr = c; s.justEvaluated = false; s.lastExpr = ''; }
+        else s.expr += c;
+        ToolLogic.calcRender();
+    },
+    calcAns() {
+        const s = ToolLogic.calcState; if (s.expr === 'Error') s.expr = '0';
+        if (s.justEvaluated || s.expr === '0') { s.expr = s.lastAns; s.justEvaluated = false; s.lastExpr = ''; }
+        else s.expr += s.lastAns;
+        ToolLogic.calcRender();
+    },
+    calcSq() { const s = ToolLogic.calcState; if (ToolLogic.calcEndsValue(s.expr)) { s.justEvaluated = false; s.expr += '^2'; ToolLogic.calcRender(); } },
+    calcInv() { const s = ToolLogic.calcState; if (ToolLogic.calcEndsValue(s.expr)) { s.justEvaluated = false; s.expr += '^-1'; ToolLogic.calcRender(); } },
+    calcNeg() {
+        const s = ToolLogic.calcState;
+        if (s.expr === 'Error' || s.expr === '0') return;
+        let m;
+        if ((m = s.expr.match(/\(-(\d+\.?\d*)\)$/))) s.expr = s.expr.slice(0, m.index) + m[1];
+        else if ((m = s.expr.match(/(\d+\.?\d*)$/))) s.expr = s.expr.slice(0, m.index) + '(-' + m[1] + ')';
+        else return;
+        s.justEvaluated = false; ToolLogic.calcRender();
+    },
+    calcToggleAngle() { ToolLogic.calcAngle = ToolLogic.calcAngle === 'rad' ? 'deg' : 'rad'; Store.set('calcAngle', ToolLogic.calcAngle); ToolLogic.calcRender(); },
+    calcClear() { const s = ToolLogic.calcState; s.expr = '0'; s.justEvaluated = false; s.lastExpr = ''; ToolLogic.calcRender(); },
+    calcBack() {
+        const s = ToolLogic.calcState;
+        if (s.justEvaluated || s.expr === 'Error') { s.expr = '0'; s.justEvaluated = false; }
+        else {
+            const m = s.expr.match(/(asin|acos|atan|sin|cos|tan|ln|log|sqrt|abs|cbrt|exp)\($/);
+            if (m) s.expr = s.expr.slice(0, -m[0].length);
+            else s.expr = s.expr.length > 1 ? s.expr.slice(0, -1) : '0';
+            if (!s.expr) s.expr = '0';
+        }
+        ToolLogic.calcRender();
+    },
+    // ارزیابی امن عبارت مهندسی (بدون eval / Function):
+    // عملگرها + - * / ^ ! % ، پرانتز، توابع sin cos tan asin acos atan ln log sqrt cbrt abs exp ، ثابت‌های pi و e
+    // درصد هوشمند: 200+10% = 220 ، 50*10% = 5 ، 50% = 0.5
     calcEval(src) {
-        const tokens = src.match(/\d+\.?\d*|\.\d+|[+\-*/%]/g) || [];
-        if (tokens.join('') !== src.replace(/\s/g, '')) throw new Error('bad');
+        const s = String(src).replace(/\s+/g, '');
+        const tokens = s.match(/\d+\.?\d*|\.\d+|[a-z]+|[+\-*/^%!(),]/g) || [];
+        if (tokens.join('') !== s) throw new Error('bad');
+        const rad = ToolLogic.calcAngle === 'rad', D2R = Math.PI / 180, R2D = 180 / Math.PI;
+        const FN = {
+            sin: x => Math.sin(rad ? x : x * D2R), cos: x => Math.cos(rad ? x : x * D2R), tan: x => Math.tan(rad ? x : x * D2R),
+            asin: x => rad ? Math.asin(x) : Math.asin(x) * R2D, acos: x => rad ? Math.acos(x) : Math.acos(x) * R2D, atan: x => rad ? Math.atan(x) : Math.atan(x) * R2D,
+            ln: Math.log, log: Math.log10, sqrt: Math.sqrt, cbrt: Math.cbrt, abs: Math.abs, exp: Math.exp
+        };
+        const CONST = { pi: Math.PI, e: Math.E };
         let pos = 0;
         const peek = () => tokens[pos], next = () => tokens[pos++];
-        const isNum = t => t !== undefined && /^[\d.]/.test(t);
+        const startsAtom = t => t !== undefined && (/^[\d.]/.test(t) || /^[a-z]+$/.test(t) || t === '(');
+        const fact = n => { if (!Number.isInteger(n) || n < 0 || n > 170) throw new Error('fact'); let r = 1; for (let i = 2; i <= n; i++) r *= i; return r; };
+        const atom = () => {
+            const t = next();
+            if (t === undefined) throw new Error('bad');
+            if (/^[\d.]/.test(t)) { const v = parseFloat(t); if (isNaN(v)) throw new Error('bad'); return { v, pct: false }; }
+            if (t === '(') { const r = expr(); if (next() !== ')') throw new Error('bad'); return { v: r.v, pct: false }; }
+            if (/^[a-z]+$/.test(t)) {
+                if (t in CONST) return { v: CONST[t], pct: false };
+                if (typeof FN[t] === 'function' && peek() === '(') { next(); const r = expr(); if (next() !== ')') throw new Error('bad'); const v = FN[t](r.v); if (isNaN(v)) throw new Error('nan'); return { v, pct: false }; }
+            }
+            throw new Error('bad');
+        };
+        const postfix = () => {
+            const a = atom(); let v = a.v, pct = a.pct;
+            for (;;) {
+                const t = peek();
+                if (t === '!') { next(); v = fact(v); pct = false; }
+                else if (t === '%') { next(); v /= 100; pct = true; }
+                else break;
+            }
+            return { v, pct };
+        };
+        const power = () => {
+            const b = postfix();
+            if (peek() === '^') { next(); const e = factor(); return { v: Math.pow(b.v, e.v), pct: false }; }
+            return b;
+        };
         const factor = () => {
-            let t = next(), neg = false;
-            if (t === '-') { neg = true; t = next(); }
-            if (!isNum(t)) throw new Error('bad');
-            let v = parseFloat(t), pct = false;
-            if (isNaN(v)) throw new Error('bad');
-            while (peek() === '%') { next(); v /= 100; pct = true; }
-            return { v: neg ? -v : v, pct };
+            if (peek() === '-') { next(); const r = factor(); return { v: -r.v, pct: r.pct }; }
+            if (peek() === '+') { next(); return factor(); }
+            return power();
         };
         const term = () => {
-            const f = factor(); let v = f.v, onlyPct = f.pct;
-            while (peek() === '*' || peek() === '/') {
-                const op = next(), r = factor();
-                v = op === '*' ? v * r.v : v / r.v; onlyPct = false;
+            const f = factor(); let v = f.v, pct = f.pct;
+            for (;;) {
+                const t = peek();
+                if (t === '*' || t === '/') { next(); const r = factor(); v = t === '*' ? v * r.v : v / r.v; pct = false; }
+                else if (startsAtom(t)) { const r = power(); v = v * r.v; pct = false; }   // ضرب ضمنی: 2π ، 3(4+1) ، 2sin(30)
+                else break;
             }
-            return { v, pct: onlyPct };
+            return { v, pct };
         };
-        let acc = term().v;
-        while (peek() === '+' || peek() === '-') {
-            const op = next(), r = term();
-            const amt = r.pct ? acc * r.v : r.v;
-            acc = op === '+' ? acc + amt : acc - amt;
-        }
+        const expr = () => {
+            let acc = term().v;
+            while (peek() === '+' || peek() === '-') {
+                const op = next(), r = term();
+                const amt = r.pct ? acc * r.v : r.v;
+                acc = op === '+' ? acc + amt : acc - amt;
+            }
+            return { v: acc, pct: false };
+        };
+        const res = expr().v;
         if (pos < tokens.length) throw new Error('bad');
-        return acc;
+        if (!isFinite(res)) throw new Error('inf');
+        return res;
     },
     calcEquals() {
         const s = ToolLogic.calcState;
         try {
-            let expr = s.expr.replace(/[+\-*/.]+$/, '');
+            let expr = s.expr.replace(/[+\-*/^.]+$/, '');
+            const o = (expr.match(/\(/g) || []).length, c = (expr.match(/\)/g) || []).length;
+            for (let i = c; i < o; i++) expr += ')';      // بستن خودکار پرانتزهای باز
+            if (!expr) expr = '0';
             const result = ToolLogic.calcEval(expr);
-            if (!isFinite(result)) throw new Error('inf');
+            s.lastExpr = ToolLogic.calcDisp(expr) + ' =';
             s.expr = String(Math.round(result * 1e10) / 1e10);
+            s.lastAns = s.expr;
             s.justEvaluated = true;
-        } catch (e) { s.expr = 'Error'; s.justEvaluated = true; }
+        } catch (e) { s.expr = 'Error'; s.lastExpr = ''; s.justEvaluated = true; }
         ToolLogic.calcRender();
     },
-    calcRender() { const el = document.getElementById('calcDisplay'); if (el) el.textContent = ToolLogic.calcState.expr.replace(/\*/g, '×').replace(/\//g, '÷'); },
+    calcDisp(expr) { return String(expr).replace(/pi/g, 'π').replace(/sqrt\(/g, '√(').replace(/\*/g, '×').replace(/\//g, '÷'); },
+    calcRender() {
+        const s = ToolLogic.calcState;
+        const el = document.getElementById('calcDisplay'); if (el) el.textContent = s.expr === 'Error' ? 'Error' : ToolLogic.calcDisp(s.expr);
+        const sub = document.getElementById('calcSub'); if (sub) sub.textContent = s.lastExpr || '';
+        const md = document.getElementById('calcMode'); if (md) md.textContent = ToolLogic.calcAngle === 'rad' ? 'RAD' : 'DEG';
+    },
     calcKeyHandler(e) {
         if (e.ctrlKey || e.metaKey || e.altKey) return;
         const tag = (e.target && e.target.tagName) || '';
         if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        if (AppState.currentToolId !== 'calc') return;
         const k = e.key;
         if (/^[0-9.]$/.test(k)) ToolLogic.calcNum(k);
-        else if (['+', '-', '*', '/', '%'].includes(k)) ToolLogic.calcOp(k);
+        else if (['+', '-', '*', '/', '^', '%'].includes(k)) ToolLogic.calcOp(k);
+        else if (k === '(' || k === ')') ToolLogic.calcOpen(k);
+        else if (k === '!') ToolLogic.calcOp('!');
         else if (k === 'Enter' || k === '=') { e.preventDefault(); ToolLogic.calcEquals(); }
         else if (k === 'Backspace') ToolLogic.calcBack();
         else if (k === 'Escape' || k === 'Delete') ToolLogic.calcClear();
@@ -627,11 +744,76 @@ const ToolLogic = {
         Utils.showResult('resBox', `<div class="result-value" style="word-break:break-all; font-family:monospace; direction:ltr; font-size:1.2rem;">${Utils.esc(pass)}</div><button class="copy-btn" onclick="Utils.copy(ToolLogic.lastPass, this)">${Utils.t().copy}</button>`);
     },
 
-    qrcode() {
+    /* ---------- QR: لود تنبل (فقط وقتی این ابزار باز می‌شود) + حالت‌های متن/وای‌فای/کارت ویزیت ---------- */
+    qrReady: null,
+    loadQR() {
+        if (typeof qrcode !== 'undefined') return Promise.resolve(true);
+        if (!ToolLogic.qrReady) {
+            ToolLogic.qrReady = new Promise(resolve => {
+                const s = document.createElement('script');
+                s.src = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js';
+                s.async = true;
+                s.onload = () => resolve(typeof qrcode !== 'undefined');
+                s.onerror = () => { ToolLogic.qrReady = null; resolve(false); };
+                document.head.appendChild(s);
+            });
+        }
+        return ToolLogic.qrReady;
+    },
+    qrEsc(s) { return String(s).replace(/([\\;,:"])/g, '\\$1'); },
+    qrMode() {
         const isFa = AppState.lang === 'fa';
-        const text = document.getElementById('qrText').value.trim();
-        if (!text) return Utils.showResult('resBox', `<div class="result-value">${isFa ? 'متن را وارد کنید' : 'Enter text'}</div>`);
-        if (typeof qrcode === 'undefined') return Utils.showResult('resBox', `<div class="result-value">${isFa ? 'کتابخانه QR لود نشده است (اینترنت را بررسی کنید)' : 'QR library not loaded (check your connection)'}</div>`);
+        const box = document.getElementById('qrFields'); if (!box) return;
+        const mode = (document.getElementById('qrMode') || {}).value || 'text';
+        const fg = (label, html) => `<div class="form-group"><label>${label}</label>${html}</div>`;
+        const inp = (id, ph, type) => `<input type="${type || 'text'}" id="${id}" class="form-control" placeholder="${ph}" autocomplete="off">`;
+        if (mode === 'wifi') {
+            box.innerHTML = fg(isFa ? 'نام شبکه (SSID)' : 'Network name (SSID)', inp('qrSsid', 'MyWiFi')) +
+                fg(isFa ? 'رمز عبور' : 'Password', inp('qrPass', '••••••••')) +
+                fg(isFa ? 'نوع امنیت' : 'Security', `<select id="qrEnc" class="custom-select"><option value="WPA">WPA/WPA2/WPA3</option><option value="WEP">WEP</option><option value="nopass">${isFa ? 'بدون رمز' : 'None (open)'}</option></select>`) +
+                `<label style="display:flex;align-items:center;gap:8px;font-size:.85rem;margin-bottom:16px;opacity:.85"><input type="checkbox" id="qrHidden" style="width:18px;height:18px;accent-color:var(--accent)"> ${isFa ? 'شبکه مخفی است' : 'Hidden network'}</label>`;
+        } else if (mode === 'vcard') {
+            box.innerHTML = fg(isFa ? 'نام و نام خانوادگی *' : 'Full name *', inp('qrVName', isFa ? 'علی رضایی' : 'Ali Rezaei')) +
+                `<div class="grid-2">${fg(isFa ? 'موبایل' : 'Phone', inp('qrVPhone', '09120000000', 'tel'))}${fg(isFa ? 'ایمیل' : 'Email', inp('qrVEmail', 'name@example.com', 'email'))}</div>` +
+                `<div class="grid-2">${fg(isFa ? 'شرکت / سازمان' : 'Company', inp('qrVOrg', ''))}${fg(isFa ? 'سمت' : 'Job title', inp('qrVTitle', ''))}</div>` +
+                fg(isFa ? 'وب‌سایت' : 'Website', inp('qrVUrl', 'https://example.com', 'url'));
+        } else {
+            box.innerHTML = fg(isFa ? 'متن یا لینک خود را وارد کنید' : 'Enter text or link', `<textarea id="qrText" class="form-control" rows="3" placeholder="https://example.com"></textarea>`);
+        }
+    },
+    qrPayload() {
+        const v = id => ((document.getElementById(id) || {}).value || '').trim();
+        const mode = (document.getElementById('qrMode') || {}).value || 'text';
+        if (mode === 'wifi') {
+            const ssid = v('qrSsid'); if (!ssid) return '';
+            const enc = (document.getElementById('qrEnc') || {}).value || 'WPA';
+            const hidden = (document.getElementById('qrHidden') || {}).checked ? 'H:true;' : '';
+            return `WIFI:T:${enc};S:${ToolLogic.qrEsc(ssid)};${enc === 'nopass' ? '' : `P:${ToolLogic.qrEsc(v('qrPass'))};`}${hidden};`;
+        }
+        if (mode === 'vcard') {
+            const name = v('qrVName'); if (!name) return '';
+            const parts = name.split(/\s+/), last = parts.length > 1 ? parts.pop() : '', first = parts.join(' ');
+            const L = ['BEGIN:VCARD', 'VERSION:3.0', `N:${last};${first};;;`, `FN:${name}`];
+            if (v('qrVOrg')) L.push('ORG:' + v('qrVOrg'));
+            if (v('qrVTitle')) L.push('TITLE:' + v('qrVTitle'));
+            if (v('qrVPhone')) L.push('TEL;TYPE=CELL:' + v('qrVPhone'));
+            if (v('qrVEmail')) L.push('EMAIL:' + v('qrVEmail'));
+            if (v('qrVUrl')) L.push('URL:' + v('qrVUrl'));
+            L.push('END:VCARD');
+            return L.join('\n');
+        }
+        return v('qrText');
+    },
+    async qrcode() {
+        const isFa = AppState.lang === 'fa';
+        const text = ToolLogic.qrPayload();
+        if (!text) return Utils.showResult('resBox', `<div class="result-value">${isFa ? 'اطلاعات لازم را وارد کنید' : 'Please fill the required fields'}</div>`);
+        if (typeof qrcode === 'undefined') {
+            Utils.showResult('resBox', `<div class="result-sub">${isFa ? 'در حال آماده‌سازی کتابخانه QR…' : 'Loading the QR library…'}</div>`);
+            const ok = await ToolLogic.loadQR();
+            if (AppState.currentToolId !== 'qrcode') return;
+            if (!ok) return Utils.showResult('resBox', `<div class="result-value">${isFa ? 'کتابخانه QR لود نشد (اینترنت را بررسی کنید)' : 'QR library not loaded (check your connection)'}</div>`);
+        }
         try {
             const qr = qrcode(0, 'M');
             // تبدیل به بایت‌های UTF-8 تا متن فارسی درست اسکن شود

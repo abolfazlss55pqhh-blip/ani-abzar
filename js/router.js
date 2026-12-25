@@ -199,8 +199,11 @@ const Router = {
 
             const favBtn = document.getElementById('favToggleBtn');
             if (favBtn) {
-                if (AppState.favorites.includes(id)) favBtn.classList.add('active');
-                else favBtn.classList.remove('active');
+                const isFav = AppState.favorites.includes(id);
+                favBtn.classList.toggle('active', isFav);
+                favBtn.setAttribute('aria-pressed', isFav ? 'true' : 'false');
+                const fl = AppState.lang === 'fa' ? 'افزودن به محبوب‌ها' : 'Add to favorites';
+                favBtn.setAttribute('aria-label', fl); favBtn.title = fl;
             }
 
             if (push && history.pushState) {
@@ -238,6 +241,7 @@ const Router = {
                     }
                     case 'unit': ToolLogic.unitBuild(); break;
                     case 'calc': ToolLogic.calcRender(); ToolLogic.calcKeyOn(); break;
+                    case 'qrcode': ToolLogic.qrMode(); ToolLogic.loadQR(); break;
                     case 'timer': ToolLogic.timerUpdateDisplay(); break;
                 }
             } catch (initErr) {
@@ -269,6 +273,7 @@ const Router = {
         const btn = document.getElementById('favToggleBtn');
         if (i > -1) { AppState.favorites.splice(i, 1); if (btn) btn.classList.remove('active'); }
         else { AppState.favorites.push(id); if (btn) btn.classList.add('active'); }
+        if (btn) btn.setAttribute('aria-pressed', i > -1 ? 'false' : 'true');
         Store.set('favorites', JSON.stringify(AppState.favorites));
         Router.renderGrid();
     },
@@ -292,6 +297,10 @@ const Router = {
         setText('heroDesc', t.heroDesc);
         const si = document.getElementById('searchInput'); if (si) si.placeholder = t.search;
         setText('langToggle', lang === 'fa' ? 'EN' : 'FA');
+        const lt = document.getElementById('langToggle');
+        if (lt) { const lb = lang === 'fa' ? 'تغییر زبان به انگلیسی' : 'Switch language to Persian'; lt.setAttribute('aria-label', lb); lt.title = lb; }
+        const tb = document.getElementById('themeToggle');
+        if (tb) { const lbl = lang === 'fa' ? 'تغییر تم روشن / تیره' : 'Toggle light / dark theme'; tb.setAttribute('aria-label', lbl); tb.title = lbl; }
         setHtml('footerRules', `<h4>${t.rulesTitle}</h4><p>${t.rulesDesc}</p>`);
         const ft = document.getElementById('favTitle');
         if (ft) { const sp = ft.querySelector('span'); if (sp) sp.textContent = t.favs; }

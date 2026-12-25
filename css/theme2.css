@@ -154,7 +154,7 @@ body:not(.light-mode) .fx-aurora i:nth-child(3) { background: radial-gradient(ci
     .logo-img { height: 46px; }
     .header-actions { gap: 8px; }
     .icon-btn { width: 36px; height: 36px; }
-    .hdr-flag { scale: var(--fs, .82); }
+    .hdr-flag { height: 46px; scale: var(--fs, .82); }
 }
 @media (max-width: 359px) {
     .tools-grid, .tools-grid.favorites-grid { gap: 7px !important; padding: 0 8px !important; }

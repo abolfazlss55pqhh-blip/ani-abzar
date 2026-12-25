@@ -1,7 +1,7 @@
 /* money.js — جداکننده‌ی هزارگان (کاما) هنگام تایپ در فیلدهای عددی و مبلغ‌ها
    مقدار واقعی فیلد (value) همچنان عدد خام است؛ فقط نمایش فرمت می‌شود، پس منطق ابزارها دست‌نخورده می‌ماند. */
 (function () {
-    const IDS = ['loanAmount', 'intAmount', 'vatAmount', 'elPrice', 'elPower', 'unitFrom', 'unitTo', 'p1a', 'p1b', 'p2a', 'p2b', 'p3a', 'p3b', 'nwIn'];
+    const IDS = ['loanAmount', 'intAmount', 'vatAmount', 'elPrice', 'elPower', 'unitFrom', 'unitTo', 'p1a', 'p1b', 'p2a', 'p2b', 'p3a', 'p3b', 'nwIn', 'hlPrice', 'viAmount'];
     const desc = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
     const norm = s => String(s).replace(/[۰-۹]/g, d => d.charCodeAt(0) - 1776).replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).replace(/٫/g, '.').replace(/[٬,،\s]/g, '');
     const group = raw => {

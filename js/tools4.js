@@ -97,7 +97,7 @@
     if (window.speechSynthesis) speechSynthesis.onvoiceschanged = fillVoices;
 
     /* ---------- کلید ریال/تومان ---------- */
-    const MONEY = ['loan', 'interest', 'vat', 'electric'], unit = () => Store.get('priceUnit', 'rial') === 'toman' ? 'toman' : 'rial';
+    const MONEY = ['loan', 'interest', 'vat', 'electric', 'homeloan', 'varinterest'], unit = () => Store.get('priceUnit', 'rial') === 'toman' ? 'toman' : 'rial';
     function swap(root, to) {
         const r = to === 'toman' ? [/ریال/g, 'تومان', /\bRial\b/g, 'Toman'] : [/تومان/g, 'ریال', /\bToman\b/g, 'Rial'], w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
         for (let n; (n = w.nextNode());) { if (n.parentNode.closest && n.parentNode.closest('.t4-unit')) continue; const v = n.nodeValue, nv = v.replace(r[0], r[1]).replace(r[2], r[3]); if (nv !== v) n.nodeValue = nv; }
