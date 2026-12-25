@@ -66,7 +66,10 @@ window.FAQ_FA = {
     idcheck: [['آیا وجود واقعی کد یا کارت را تأیید می‌کند؟', 'خیر؛ فقط درستیِ ساختار عدد (ارقام کنترلی) را می‌سنجد.'], ['نام بانک از کجا می‌آید؟', 'از ۶ رقم اول کارت و سه رقم بانک در شبا؛ ممکن است برای بانک‌های کم‌استفاده تشخیص داده نشود.']],
     pdf: [['فایل‌هایم آپلود می‌شوند؟', 'خیر؛ پردازش کاملاً داخل مرورگر است.'], ['PDF رمزدار؟', 'فایل‌های رمزدار یا خراب پذیرفته نمی‌شوند.']],
     calendar: [['تعطیلات مذهبی دقیق‌اند؟', 'تاریخ قمری تقریبی محاسبه می‌شود و ممکن است ±۱ روز با اعلام رسمی فرق کند؛ دقیقش در فایل داده‌ی سال قابل ویرایش است.'], ['مناسبتی نیست؟', 'فایل js/events-data.js را ویرایش کنید.']],
-    tts: [['چرا صدای فارسی ندارم؟', 'صداها را سیستم‌عامل یا مرورگر فراهم می‌کند؛ باید صدای فارسی روی دستگاه نصب باشد.'], ['متن طولانی؟', 'متن به بخش‌های کوتاه تقسیم و پشت‌سرهم خوانده می‌شود.']]
+    tts: [['چرا صدای فارسی ندارم؟', 'صداها را سیستم‌عامل یا مرورگر فراهم می‌کند؛ باید صدای فارسی روی دستگاه نصب باشد.'], ['متن طولانی؟', 'متن به بخش‌های کوتاه تقسیم و پشت‌سرهم خوانده می‌شود.']],
+    hash: [['هش چه کاربردی دارد؟', 'برای بررسی سلامت فایل و مقایسه‌ی داده‌ها؛ با کوچک‌ترین تغییر، هش کاملاً عوض می‌شود و برگشت‌پذیر نیست.'], ['MD5 امن است؟', 'MD5 و SHA-1 برای کارهای امنیتی مناسب نیستند؛ برای بررسی سلامت فایل از SHA-256 یا SHA-512 استفاده کنید.']],
+    textdiff: [['مقایسه چطور انجام می‌شود؟', 'کلمات اضافه‌شده و حذف‌شده رنگی مشخص می‌شوند و تعداد تغییرات نمایش داده می‌شود.'], ['متن‌ها جایی ارسال می‌شوند؟', 'خیر؛ مقایسه کاملاً داخل مرورگر شما انجام می‌شود و متنی به سرور فرستاده نمی‌شود.']],
+    speed: [['Mbps و MB/s چه فرقی دارند؟', 'هر مگابایت بر ثانیه برابر ۸ مگابیت بر ثانیه است؛ مثلاً ۱۰۰ Mbps حدود ۱۲٫۵ MB/s است.'], ['زمان دانلود چقدر دقیق است؟', 'این زمان نظری است؛ سرعت واقعی اینترنت معمولاً ۷۰ تا ۹۰ درصد سرعت اعلام‌شده است.']]
 };
 window.FAQ_EN = {
     loan: [['How is the instalment calculated?', 'With the equal-instalment (bank) method: the payment is constant; each month less goes to interest and more to principal.'], ['Is it the same as my bank’s figure?', 'It may differ — banks add fees, insurance or use other methods. This is an estimate.']],
@@ -102,5 +105,8 @@ window.FAQ_EN = {
     idcheck: [['Does it prove the number exists?', 'No — it only checks the structure (check digits).'], ['Where does the bank name come from?', 'From the first 6 card digits and the bank code in the IBAN; rare banks may not be recognized.']],
     pdf: [['Are my files uploaded?', 'No — processing happens entirely in your browser.'], ['Encrypted PDFs?', 'Encrypted or damaged files are rejected.']],
     calendar: [['Are religious holidays exact?', 'Hijri dates are computed approximately and may differ by ±1 day from the official announcement; edit the year’s data file for exact dates.'], ['Missing an event?', 'Edit js/events-data.js.']],
-    tts: [['Why no Persian voice?', 'Voices come from your OS/browser; a Persian voice must be installed.'], ['Long text?', 'Text is split into short parts and read in sequence.']]
+    tts: [['Why no Persian voice?', 'Voices come from your OS/browser; a Persian voice must be installed.'], ['Long text?', 'Text is split into short parts and read in sequence.']],
+    hash: [['What is a hash used for?', 'Checking file integrity and comparing data; any tiny change produces a totally different hash, and hashes cannot be reversed.'], ['Is MD5 secure?', 'MD5 and SHA-1 are not suitable for security; use SHA-256 or SHA-512 for file integrity.']],
+    textdiff: [['How does the comparison work?', 'Added and removed words are highlighted in color and the number of changes is shown.'], ['Is my text sent anywhere?', 'No; the comparison runs entirely in your browser and nothing is sent to a server.']],
+    speed: [['What is the difference between Mbps and MB/s?', 'One megabyte per second equals 8 megabits per second; for example 100 Mbps is about 12.5 MB/s.'], ['How accurate is the download time?', 'It is theoretical; real internet speed is usually 70 to 90 percent of the advertised speed.']]
 };
