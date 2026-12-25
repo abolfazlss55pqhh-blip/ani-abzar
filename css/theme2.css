@@ -41,8 +41,7 @@ body.light-mode .category-btn { background: rgba(255,255,255,.7); border: 1px so
 body.light-mode .category-btn.active { color: #fff; border-color: transparent; background: var(--fx-grad); }
 
 /* شبکه و کارت‌ها */
-.tools-grid, .tools-grid.favorites-grid { max-width: 980px !important; padding: 0 16px !important; gap: 14px !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-@media (min-width: 640px) { .tools-grid, .tools-grid.favorites-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
+.tools-grid, .tools-grid.favorites-grid { max-width: 980px !important; padding: 0 16px !important; gap: 14px !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
 @media (min-width: 900px) { .tools-grid, .tools-grid.favorites-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } }
 .tools-grid .tool-card { --c: #8b5cf6; position: relative; overflow: hidden; align-items: flex-start !important; justify-content: flex-start !important; text-align: start !important; padding: 18px 16px 16px !important; min-height: 176px; border-radius: var(--r) !important; border: 1px solid rgba(255,255,255,.95) !important; background-color: rgba(255,255,255,.62) !important; box-shadow: 0 14px 34px -18px color-mix(in srgb, var(--c) 55%, transparent), inset 0 1px 0 #fff; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); animation: none !important; }
 body:not(.light-mode) .tools-grid .tool-card { background-color: rgba(255,255,255,.05) !important; border-color: rgba(255,255,255,.1) !important; box-shadow: 0 14px 34px -18px #000; }
@@ -127,3 +126,39 @@ body:not(.light-mode) .fx-aurora i:nth-child(3) { background: radial-gradient(ci
 .t2-lite .fx-aurora i, .t2-lite .logo, .t2-lite #scrollTopBtn, .t2-lite .t2-chips i, .t2-lite .t2-hero .orb, .t2-lite .t2-hero .orb::before, .t2-lite .t2-hero .orb::after { animation: none !important; }
 .t2-lite .tools-grid .tool-card.t2-in .tool-icon-container::after { display: none; }
 .t2-lite .tools-grid .tool-card { box-shadow: 0 6px 16px -10px rgba(76,29,149,.35); }
+
+/* ============ موبایل: ۳ ستون فشرده و مرتب ============ */
+@media (max-width: 639px) {
+    .tools-grid, .tools-grid.favorites-grid { padding: 0 10px !important; gap: 9px !important; }
+    .tools-grid .tool-card { padding: 11px 9px 10px !important; min-height: 128px; border-radius: 17px !important; }
+    .tools-grid .tool-card .tool-icon-container { width: 40px !important; height: 40px !important; border-radius: 13px !important; box-shadow: 0 8px 16px -7px var(--c); }
+    .tools-grid .tool-card .tool-icon-container svg { width: 20px !important; height: 20px !important; }
+    .tools-grid .tool-card .tool-title-fa { margin-top: 9px; font-size: .8rem !important; line-height: 1.35; }
+    .tools-grid .tool-sub { margin-top: 4px; font-size: .61rem; line-height: 1.55; }
+    .tools-grid .tool-card .tool-num { left: 8px !important; top: 8px; padding: 1px 6px; font-size: .6rem; }
+    .tools-grid .tool-card::after { bottom: 8px; left: 8px; width: 22px; height: 22px; font-size: .72rem; }
+    .hero { padding: 76px 14px 22px; }
+    .hero h1 { font-size: 1.7rem; }
+    .hero p { font-size: .9rem; }
+    .t2-chips { height: 48px; }
+    .t2-chips i { width: 36px; height: 36px; border-radius: 11px; }
+    .t2-chips svg { width: 17px; height: 17px; }
+    .search-container input { height: 52px; border-radius: 17px; font-size: .9rem; }
+    .t2-stats { gap: 6px; margin-top: 14px; }
+    .t2-stats span { padding: 5px 11px; font-size: .72rem; }
+    .categories-container { padding: 6px 10px 4px; gap: 7px; }
+    .category-btn { padding: 7px 13px; font-size: .78rem; }
+    .section-title { font-size: 1rem; }
+    /* هدر موبایل: فضای کافی برای پرچم وسط و دکمه‌ها */
+    header { padding: 8px 14px !important; margin-top: 8px !important; top: 8px; border-radius: 18px !important; }
+    .logo-img { height: 46px; }
+    .header-actions { gap: 8px; }
+    .icon-btn { width: 36px; height: 36px; }
+    .hdr-flag { scale: var(--fs, .82); }
+}
+@media (max-width: 359px) {
+    .tools-grid, .tools-grid.favorites-grid { gap: 7px !important; padding: 0 8px !important; }
+    .tools-grid .tool-card { padding: 10px 7px 9px !important; min-height: 120px; }
+    .tools-grid .tool-card .tool-title-fa { font-size: .74rem !important; }
+    .tools-grid .tool-sub { font-size: .57rem; }
+}

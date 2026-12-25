@@ -10,9 +10,16 @@
 
     function place() {
         const l = hdr.querySelector('#headerLogo, .logo'), a = hdr.querySelector('.header-actions'); if (!l || !a) return;
-        const hr = hdr.getBoundingClientRect(), lr = l.getBoundingClientRect(), ar = a.getBoundingClientRect();
-        const gapL = Math.min(ar.right, lr.right), gapR = Math.max(ar.left, lr.left), s = Math.min(1, (gapR - gapL - 18) / BW);
-        box.style.display = s < .6 ? 'none' : ''; box.style.setProperty('--fs', s.toFixed(3)); box.style.left = ((gapL + gapR) / 2 - hr.left - 52) + 'px';
+        const hr = hdr.getBoundingClientRect(), lr = l.getBoundingClientRect(), ar = a.getBoundingClientRect(), mid = hr.left + hr.width / 2;
+        // پرچم با CSS دقیقاً در وسطِ هندسی هدر قرار می‌گیرد (left:50% + translate -50%)؛
+        // اینجا فقط اندازه‌اش را طوری تنظیم می‌کنیم که با لوگو و دکمه‌های دو طرف برخورد نکند.
+        let leftFree = hr.left + 6, rightFree = hr.right - 6;
+        [lr, ar].forEach(r => {
+            if (r.right <= mid) leftFree = Math.max(leftFree, r.right);
+            else if (r.left >= mid) rightFree = Math.min(rightFree, r.left);
+        });
+        const s = Math.min(1, (rightFree - leftFree - 14) / BW);
+        box.style.display = s < .45 ? 'none' : ''; box.style.setProperty('--fs', s.toFixed(3));
     }
     const watch = () => { place(); addEventListener('resize', place); addEventListener('load', place); if ('ResizeObserver' in window) new ResizeObserver(place).observe(hdr); };
     const D = Math.min(3, Math.max(2, devicePixelRatio || 2));
