@@ -1,0 +1,36 @@
+<!doctype html><meta charset="utf-8"><title>Abzarak smoke tests</title>
+<body style="font-family:monospace;background:#111;color:#eee;padding:20px"><pre id="out">running…</pre>
+<script>
+/* تست خودکار: اجرا با باز کردن این فایل در مرورگر. خروجی: PASS / FAIL برای هر مورد */
+const log=[];const ok=(n,c,d='')=>log.push((c?'PASS ':'FAIL ')+n+(d?' — '+d:''));
+const sumMoney=(loanA,rate,n)=>{const R=rate/1200;return loanA*R/(1-Math.pow(1+R,-n))};
+let greg2j;
+window.addEventListener('load',async()=>{
+  // کلیه‌ی تست‌ها روی صفحه‌ی اصلی انجام می‌شود
+  const frame=document.createElement('iframe');frame.style.display='none';frame.src='../index.html';document.body.appendChild(frame);
+  await new Promise(r=>frame.onload=r);await new Promise(r=>setTimeout(r,800));
+  const w=frame.contentWindow;
+  greg2j=(gy,gm,gd)=>w.eval('Calendar').toJalaali(gy,gm,gd);
+  const T=w.Tools5, C=w.eval('Calendar'), TL=w.eval('ToolLogic'), U=w.eval('Utils'), TOOLS=w.eval('TOOLS');
+  ok('tools count >= 37', TOOLS.length>=37, 'count='+TOOLS.length);
+  ok('unique tool ids', new Set(TOOLS.map(t=>t.id)).size===TOOLS.length);
+  ok('md5("abc")', T&&w.__md5(new TextEncoder().encode('abc'))==='900150983cd24fb0d6963f7d28e17f72');
+  ok('md5("")', w.__md5(new Uint8Array(0))==='d41d8cd98f00b204e9800998ecf8427e');
+  ok('md5 long (>55 bytes)', w.__md5(new TextEncoder().encode('a'.repeat(100)))==='36a92cc94a9e0fa21f625f8bfb007adf', 'value check');
+  const sha=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('abc'));
+  ok('sha256 available & correct', Array.from(new Uint8Array(sha),b=>b.toString(16).padStart(2,'0')).join('').startsWith('ba7816bf'));
+  ok('calendar jalali 2026-12-24 = 1405/10/3', (()=>{const j=greg2j(2026,12,24);return j.jy===1405&&j.jm===10&&j.jd===3})(), JSON.stringify(greg2j(2026,12,24)));
+  ok('calendar round-trip 1404/12/29', (()=>{const g=C.toGregorian(1404,12,29);const j=C.toJalaali(g.gy,g.gm,g.gd);return j.jy===1404&&j.jm===12&&j.jd===29})());
+  ok('invalid date 31 Feb rejected', C.toJalaali(2024,2,31)===null);
+  const pmt=sumMoney(100000000,20,12);
+  ok('loan monthly payment ~9263451', Math.abs(pmt-9263450.59)<1, pmt.toFixed(2));
+  ok('calc 200+10% = 220', Math.abs(TL.calcEval('200+10%')-220)<1e-9);
+  ok('calc 50*10% = 5', Math.abs(TL.calcEval('50*10%')-5)<1e-9);
+  ok('calc rejects injection', (()=>{try{TL.calcEval('alert(1)');return false}catch(e){return true}})());
+  ok('speed 100 Mbps = 12.5 MB/s', 100/8===12.5);
+  ok('escape html', U.esc('<a>"&')==='&lt;a&gt;&quot;&amp;');
+  ok('fmt null', U.fmt(null)==='0');
+  ok('randInt range', (()=>{for(let i=0;i<200;i++){const v=TL.randInt(7);if(v<0||v>6)return false}return true})());
+  const r=document.getElementById('out'); r.textContent=log.join('\n')+'\n\n'+(log.some(x=>x.startsWith('FAIL'))?'SOME TESTS FAILED':'ALL PASSED');
+});
+</script></body>

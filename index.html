@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta
       name="viewport"
-      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
     <meta name="theme-color" content="#080808" />
     <meta
@@ -17,23 +17,36 @@
       content="مجموعه‌ای از بهترین ابزارهای کاربردی و رایگان"
     />
     <meta property="og:type" content="website" />
+    <link rel="canonical" href="https://abolfazlss55pqhh-blip.github.io/ani-abzar/" />
+    <meta name="keywords" content="ابزار آنلاین, ماشین حساب, محاسبه وام, سود بانکی, تبدیل تاریخ شمسی, تولید رمز عبور, تایمر, تبدیل واحد, محاسبه معدل" />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:image" content="https://abolfazlss55pqhh-blip.github.io/ani-abzar/icon-512.png" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "آنی ابزار", "url": "https://abolfazlss55pqhh-blip.github.io/ani-abzar/", "inLanguage": ["fa", "en"]}</script>
     <title>آنی ابزار | جعبه ابزار حرفه‌ای</title>
     <link rel="manifest" href="manifest.json" />
-    <link rel="icon" href="./logo.png" type="image/png" />
+    <link rel="icon" href="./logo.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;700&display=swap"
       rel="stylesheet"
     />
-    <script src="https://cdn.jsdelivr.net/npm/jalaali-js@1.2.1/dist/jalaali.min.js"></script>
 
     <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/fx.css" />
+    <link rel="stylesheet" href="css/plus.css" />
+    <link rel="stylesheet" href="css/theme2.css" />
+    <link rel="stylesheet" href="css/extra.css" />
+    <link rel="stylesheet" href="css/flag.css" />
+      <script>try{if(!localStorage.getItem("theme"))document.documentElement.className+=" boot-light"}catch(e){}</script>
   </head>
   <body>
+    <noscript><p style="text-align:center;padding:40px;color:#fff">برای استفاده از ابزارها باید جاوااسکریپت فعال باشد.</p></noscript>
     <div class="page-tool-bg"></div>
     <header>
-    <div class="logo" id="headerLogo" onclick="Router.navigateTo('home')" aria-label="آنی ابزار">
+    <div class="logo" id="headerLogo" role="button" tabindex="0" onclick="Router.goHome()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();Router.goHome();}" aria-label="آنی ابزار">
     <img src="logo.svg" alt="آنی ابزار" class="logo-img">
 </div>
           <div class="header-actions">
@@ -109,7 +122,7 @@
 
       <footer class="footer-rules glass" id="footerRules">
         <h4>قوانین و حریم خصوصی</h4>
-        <p>تمامی ابزارهای این سایت به صورت رایگان ارائه می‌شوند...</p>
+        <p>تمامی ابزارهای این سایت به صورت رایگان ارائه می‌شوند. تمامی پردازش‌ها کاملاً داخل مرورگر شما انجام می‌شود و هیچ داده‌ای به سرور ارسال نمی‌گردد.</p>
       </footer>
     </div>
 
@@ -119,7 +132,7 @@
         <div class="tool-header-right">
           <button
             class="back-btn"
-            onclick="Router.navigateTo('home')"
+            onclick="Router.goHome()"
             aria-label="بازگشت"
           >
             <svg
@@ -184,10 +197,20 @@
     <script src="js/utils.js"></script>
     <script src="js/calendar.js"></script>
     <script src="js/tools.js"></script>
+    <script src="js/tools2.js"></script>
+    <script src="js/events-data.js"></script>
+    <script src="js/tools4.js"></script>
+    <script src="js/tools5.js"></script>
+    <script src="js/content.js"></script>
     <script src="js/router.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+    <script src="js/fx.js"></script>
+    <script src="js/plus.js"></script>
+    <script src="js/money.js"></script>
+    <script src="js/theme2.js"></script>
+    <script src="js/flag.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" async></script>
 
-    <!-- 👇 این خط را برای فعال‌سازی PWA اضافه کن 👇 -->
+    <!-- ثبت Service Worker برای حالت آفلاین -->
     <script>
       if ("serviceWorker" in navigator) {
         window.addEventListener("load", () => {

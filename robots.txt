@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://abolfazlss55pqhh-blip.github.io/ani-abzar/sitemap.xml
