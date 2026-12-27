@@ -11,9 +11,9 @@
         box = document.createElement('div'); box.className = 'hdr-flag'; box.id = 'hdrFlag';
         box.setAttribute('role', 'img'); box.setAttribute('aria-label', 'پرچم جمهوری اسلامی ایران');
         box.innerHTML = '<picture>'
-            + '<source media="(prefers-reduced-motion: reduce)" srcset="assets/iran-flag-still.png" type="image/png">'
-            + '<source srcset="assets/iran-flag.webp" type="image/webp">'
-            + '<img src="assets/iran-flag.gif" alt="" width="280" height="172" draggable="false" decoding="async">'
+            + '<source media="(prefers-reduced-motion: reduce)" srcset="assets/img/iran-flag-still.png" type="image/png">'
+            + '<source srcset="assets/img/iran-flag.webp" type="image/webp">'
+            + '<img src="assets/img/iran-flag.gif" alt="" width="280" height="172" draggable="false" decoding="async">'
             + '</picture>';
         hdr.appendChild(box);
     }

@@ -20,13 +20,13 @@
     <link rel="canonical" href="https://abolfazlss55pqhh-blip.github.io/ani-abzar/" />
     <meta name="keywords" content="ابزار آنلاین, ماشین حساب, محاسبه وام, سود بانکی, تبدیل تاریخ شمسی, تولید رمز عبور, تایمر, تبدیل واحد, محاسبه معدل" />
     <meta name="robots" content="index, follow" />
-    <meta property="og:image" content="https://abolfazlss55pqhh-blip.github.io/ani-abzar/icon-512.png" />
+    <meta property="og:image" content="https://abolfazlss55pqhh-blip.github.io/ani-abzar/assets/img/icon-512.png" />
     <meta name="twitter:card" content="summary" />
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "آنی ابزار", "url": "https://abolfazlss55pqhh-blip.github.io/ani-abzar/", "inLanguage": ["fa", "en"]}</script>
     <title>آنی ابزار | جعبه ابزار حرفه‌ای</title>
     <link rel="manifest" href="manifest.json" />
-    <link rel="icon" href="./logo.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <link rel="icon" href="./assets/img/logo.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./assets/img/icon-192.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <!-- فونت به‌صورت غیرمسدودکننده لود می‌شود تا رندر اولیه‌ی صفحه منتظر شبکه نماند -->
@@ -51,14 +51,14 @@
     <div class="page-tool-bg"></div>
     <header>
     <div class="logo" id="headerLogo" role="button" tabindex="0" onclick="Router.goHome()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();Router.goHome();}" aria-label="آنی ابزار">
-    <img src="logo.svg" alt="آنی ابزار" class="logo-img">
+    <img src="assets/img/logo.svg" alt="آنی ابزار" class="logo-img">
 </div>
     <!-- پرچم متحرک ایران: دقیقاً در وسط هدر (مرکزچینی با CSS در css/flag.css) -->
     <div class="hdr-flag" id="hdrFlag" role="img" aria-label="پرچم جمهوری اسلامی ایران">
       <picture>
-        <source media="(prefers-reduced-motion: reduce)" srcset="assets/iran-flag-still.png" type="image/png">
-        <source srcset="assets/iran-flag.webp" type="image/webp">
-        <img src="assets/iran-flag.gif" alt="" width="280" height="172" draggable="false" decoding="async">
+        <source media="(prefers-reduced-motion: reduce)" srcset="assets/img/iran-flag-still.png" type="image/png">
+        <source srcset="assets/img/iran-flag.webp" type="image/webp">
+        <img src="assets/img/iran-flag.gif" alt="" width="280" height="172" draggable="false" decoding="async">
       </picture>
     </div>
           <div class="header-actions">
@@ -264,22 +264,22 @@
     </button>
 
     <!-- اسکریپت‌ها به ترتیب وابستگی -->
-    <script src="js/config.js"></script>
-    <script src="js/utils.js"></script>
-    <script src="js/calendar.js"></script>
-    <script src="js/tools.js"></script>
-    <script src="js/tools2.js"></script>
-    <script src="js/events-data.js"></script>
-    <script src="js/tools4.js"></script>
-    <script src="js/tools5.js"></script>
-    <script src="js/tools6.js"></script>
-    <script src="js/content.js"></script>
-    <script src="js/router.js"></script>
-    <script src="js/fx.js"></script>
-    <script src="js/plus.js"></script>
-    <script src="js/money.js"></script>
-    <script src="js/theme2.js"></script>
-    <script src="js/flag.js"></script>
+    <script src="js/core/config.js"></script>
+    <script src="js/core/utils.js"></script>
+    <script src="js/core/calendar.js"></script>
+    <script src="js/tools/tools.js"></script>
+    <script src="js/tools/tools2.js"></script>
+    <script src="js/core/events-data.js"></script>
+    <script src="js/tools/tools4.js"></script>
+    <script src="js/tools/tools5.js"></script>
+    <script src="js/tools/tools6.js"></script>
+    <script src="js/core/content.js"></script>
+    <script src="js/core/router.js"></script>
+    <script src="js/ui/fx.js"></script>
+    <script src="js/ui/plus.js"></script>
+    <script src="js/core/money.js"></script>
+    <script src="js/ui/theme2.js"></script>
+    <script src="js/ui/flag.js"></script>
 
     <!-- ثبت Service Worker برای حالت آفلاین -->
     <script>

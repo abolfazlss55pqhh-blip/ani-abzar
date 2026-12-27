@@ -74,21 +74,29 @@
 index.html            اپلیکیشن اصلی (تک‌صفحه‌ای: خانه، ابزار، درباره)
 t/                    صفحه‌ی فرود سئو برای هر ابزار (۴۲ صفحه)
 c/                    صفحه‌ی دسته‌بندی‌ها (۵ صفحه)
-js/
-  config.js           فهرست ابزارها (TOOLS)، ترجمه‌ها و ترجمه‌ی انگلیسی ابزارها
-  tools.js            رابط کاربری و منطق ابزارهای اصلی
-  tools2/4/5/6.js     ابزارهای افزوده‌شده در نسخه‌های بعدی
-  router.js           مسیریابی، رندر گرید و جستجو
-  plus.js             توضیحات ابزارها، جدول اقساط، اشتراک‌گذاری و…
-  content.js          توضیحات انگلیسی و FAQ
-  calendar.js         تبدیل تقویم شمسی/میلادی
-  utils.js, money.js, fx.js, theme2.js, flag.js, events-data.js
-  vendor/             کتابخانه‌های محلی (pdf-lib، qrcode-generator)
+assets/img/           لوگو، آیکون‌ها و پرچم ایران (svg/png/webp/gif)
 css/                  استایل‌های سایت (style، fx، plus، theme2، extra، flag)
-assets/               پرچم ایران (gif/webp/png)
+js/
+  core/               هسته‌ی برنامه:
+    config.js           فهرست ابزارها (TOOLS) و ترجمه‌ها
+    utils.js            توابع کمکی عمومی
+    calendar.js         تبدیل تقویم شمسی/میلادی
+    router.js           مسیریابی، رندر گرید و جستجو
+    content.js          توضیحات انگلیسی و FAQ
+    events-data.js      داده‌ی مناسبت‌ها و تعطیلات
+    money.js            جداکننده‌ی هزارگان فیلدهای مبلغ
+  tools/              منطق و رابط ابزارها:
+    tools.js            ابزارهای اصلی
+    tools2.js           عدد به حروف، درصد، معدل، JSON، کدگذاری، رنگ، ویرایش متن
+    tools4.js           کد ملی/کارت/شبا، PDF، تقویم، متن به گفتار، درباره ما
+    tools5.js           هش، مقایسه‌ی متن، سرعت اینترنت
+    tools6.js           تاریخ، وام مسکن، سود متغیر، آشپزی، یادآور تولد
+  ui/                 جلوه‌های ظاهری:
+    fx.js, plus.js, theme2.js, flag.js
+  vendor/             کتابخانه‌های محلی (pdf-lib، qrcode-generator)
 sw.js                 Service Worker (کش آفلاین)
 manifest.json         مانیفست PWA
-sitemap.xml, robots.txt, 404.html
+sitemap.xml, robots.txt, 404.html, .nojekyll
 tests/smoke.html      تست‌های دودی (ماشین‌حساب، تقویم، وام، هش، آشپزی)
 ```
 
