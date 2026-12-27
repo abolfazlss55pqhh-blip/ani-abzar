@@ -751,7 +751,7 @@ const ToolLogic = {
         if (!ToolLogic.qrReady) {
             ToolLogic.qrReady = new Promise(resolve => {
                 const s = document.createElement('script');
-                s.src = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js';
+                s.src = 'js/vendor/qrcode.min.js';
                 s.async = true;
                 s.onload = () => resolve(typeof qrcode !== 'undefined');
                 s.onerror = () => { ToolLogic.qrReady = null; resolve(false); };
